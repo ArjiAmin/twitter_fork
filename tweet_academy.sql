@@ -2,67 +2,70 @@ CREATE DATABASE tweet_academy;
 
 USE tweet_academy;
 
-
-
 CREATE TABLE user (
-    id INT PRIMARY KEY NOT NULL,
+    id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
     mail VARCHAR(255) NOT NULL,
     name VARCHAR(255) NOT NULL,
+    username VARCHAR(255) NOT NULL,
     birthday DATE NOT NULL,
     password VARCHAR(255) NOT NULL,
-    created_at DATE NOT NULL,
-    FOREIGN KEY preference_id
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    preferences INT
 );
 
 CREATE TABLE preferences (
-    id INT PRIMARY KEY NOT NULL,
-    id_tweet,
+    id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
+    id_user INT NOT NULL,
     darkmode VARCHAR(255),
     lang VARCHAR(255)
 );
 
 CREATE TABLE tweets (
-    id INT PRIMARY KEY NOT NULL,
-    FOREIGN KEY (id_user) REFERENCES user(id) NOT NULL,
+    id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
+    id_user INT NOT NULL,
     message VARCHAR(140),
-    date DATE NOT NULL,
-    FOREIGN KEY (parent) REFERENCES tweets(id)
+    date TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    parent int
 );
 
 CREATE TABLE image (
-    id INT PRIMARY KEY NOT NULL,
-    FOREIGN KEY (id_user) REFERENCES tweets(id) NOT NULL,
-    url NOT NULL,
+    id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
+    id_user INT NOT NULL,
+    url varchar(255) NOT NULL
 );
 
 CREATE TABLE impression (
-    id INT PRIMARY KEY NOT NULL,
-    FOREIGN KEY (id_tweet) REFERENCES tweets(id) NOT NULL,
-    FOREIGN KEY (id_user) REFERENCES user(id) NOT NULL,
-    date DATE NOT NULL,
-    type VARCHAR(MAX) NOT NULL,
+    id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
+    id_tweet INT NOT NULL,
+    id_user INT NOT NULL,
+    date TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    type ENUM ('like', 'retweet') NOT NULL
 );
 
 CREATE TABLE follow (
-    id INT PRIMARY KEY NOT NULL,
-    FOREIGN KEY (id_follower) REFERENCES user(id) NOT NULL,
-    FOREIGN KEY (id_following) REFERENCES user(id) NOT NULL
+    id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
+    id_follower INT NOT NULL,
+    id_following INT NOT NULL
 );
 
 CREATE TABLE private_message (
-    id INT PRIMARY KEY NOT NULL,
-    FOREIGN KEY (sender) REFERENCES user(id) NOT NULL,
+    id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
+    sender INT NOT NULL,
+    receiver INT NOT NULL,
+    message VARCHAR(10000) NOT NULL,
+    date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    reaction VARCHAR(255)
 );
 
 CREATE TABLE hashtag (
     hashtag VARCHAR(140) PRIMARY KEY NOT NULL,
-    created_at DATE NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     occurences INT NOT NULL,
     weekly_occurences INT NOT NULL
 );
 
 CREATE TABLE hashtag_relation(
-    id INT PRIMARY KEY NOT NULL,
-    FOREIGN KEY (tweet_id) REFERENCES tweets(id) NOT NULL,
-    Foreign Key (hashtag_id) REFERENCES tweets(id) NOT NULL
+    id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
+    tweet_id INT NOT NULL,
+    hashtag_id INT NOT NULL
 );
