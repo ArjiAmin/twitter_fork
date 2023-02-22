@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS user (
     username VARCHAR(255) NOT NULL,
     birthday DATE NOT NULL,
     password VARCHAR(255) NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     preferences INT
 );
 
@@ -24,34 +24,33 @@ CREATE TABLE IF NOT EXISTS preferences (
 ALTER TABLE user
 ADD FOREIGN KEY (preferences) REFERENCES preferences(id);
 
-
-CREATE TABLE tweets (
+CREATE TABLE IF NOT EXISTS tweets (
         id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
         id_user INT NOT NULL,
         message VARCHAR(140),
-        date TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        date DATETIME DEFAULT CURRENT_TIMESTAMP,
         parent INT,
         FOREIGN KEY (parent) REFERENCES tweets(id)
     );
 
-CREATE TABLE image (
+CREATE TABLE IF NOT EXISTS image (
     id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
-    id_user INT NOT NULL,
-    FOREIGN KEY (id_user) REFERENCES tweets(id),
+    id_tweet INT NOT NULL,
+    FOREIGN KEY (id_tweet) REFERENCES tweets(id),
     url varchar(2000) NOT NULL
 );
 
-CREATE TABLE impression (
+CREATE TABLE IF NOT EXISTS impression (
     id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
     id_tweet INT NOT NULL,
     FOREIGN KEY (id_tweet) REFERENCES tweets(id),
     id_user INT NOT NULL,
     FOREIGN KEY (id_user) REFERENCES tweets(id),
-    date TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    date DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     type ENUM ('like', 'retweet') NOT NULL
 );
 
-CREATE TABLE follow (
+CREATE TABLE IF NOT EXISTS follow (
     id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
     id_follower INT NOT NULL,
     FOREIGN KEY (id_follower) REFERENCES user(id),
@@ -59,20 +58,20 @@ CREATE TABLE follow (
     FOREIGN KEY (id_following) REFERENCES user(id)
 );
 
-CREATE TABLE private_message (
+CREATE TABLE IF NOT EXISTS private_message (
     id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
     sender INT NOT NULL,
     FOREIGN KEY (sender) REFERENCES user(id),
     receiver INT NOT NULL,
     Foreign Key (receiver) REFERENCES user(id),
     message VARCHAR(10000) NOT NULL,
-    date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    date DATETIME DEFAULT CURRENT_TIMESTAMP,
     reaction VARCHAR(255)
 );
 
 CREATE TABLE IF NOT EXISTS hashtag (
     hashtag VARCHAR(140) PRIMARY KEY NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     occurences INT NOT NULL,
     weekly_occurences INT NOT NULL
 );
