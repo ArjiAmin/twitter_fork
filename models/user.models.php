@@ -132,7 +132,7 @@ class users
 
         $result->execute();
 
-        $query = "INSERT INTO follow (id_follower) VALUES (:user_id)";
+        $query = "INSERT INTO follow (id) VALUES (:user_id)";
         $result = $this->conn->prepare($query);
         $result->bindParam(':user_id', $user_id, PDO::PARAM_INT);
         $result->execute();
@@ -150,7 +150,7 @@ class users
      * 
      * @return mixed either an array containing the fetched request, or an http response code
      */
-    public function search_user(string $user)
+    public function search_user(string $user): mixed
     {
         $query = "SELECT DISTINCT * FROM user WHERE username LIKE '%:username%' OR name LIKE '%:name%' LIMIT 20";
         $result = $this->conn->prepare($query);
@@ -171,7 +171,7 @@ class users
      * 
      * @return mixed either an array containing the fetched request, or an http response code
      */
-    public function get_username(string $username)
+    public function get_username(string $username): mixed
     {
         $query = "SELECT * FROM user WHERE username = ':username'";
         $result = $this->conn->prepare($query);
