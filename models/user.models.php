@@ -1,6 +1,6 @@
 <?php
 
-// User
+// user
 // +-------------+--------------+------+-----+-------------------+-----------------------------------------------+
 // | Field       | Type         | Null | Key | Default           | Extra                                         |
 // +-------------+--------------+------+-----+-------------------+-----------------------------------------------+
@@ -35,9 +35,9 @@ class users
      * Chek's if an email already exists in the database
      * @param string $mail email
      * 
-     * @return Boolean
+     * @return bool
      */
-    public function mail_exists(string $mail)
+    public function mail_exists(string $mail): bool
     {
         $result = $this->conn->prepare("SELECT COUNT(*) FROM user WHERE mail = :mail");
         $result->bindParam(':mail', $mail);
@@ -55,9 +55,9 @@ class users
      * Check's if a @username already exists in the database
      * @param string $username  username
      * 
-     * @return Boolean
+     * @return bool
      */
-    public function username_exists(string $username)
+    public function username_exists(string $username): bool
     {
         $result = $this->conn->prepare("SELECT COUNT(*) FROM user WHERE username = :username");
         $result->bindParam(':username', $username);
@@ -81,7 +81,7 @@ class users
      * 
      * @return string http response code
      */
-    public function set_user(string $mail, string $username, string $birthday, string $password, string $name = null,)
+    public function set_user(string $mail, string $username, string $birthday, string $password, string $name = null): string
     {
         // Check if the email is valid
         if (!filter_var($mail, FILTER_VALIDATE_EMAIL) || strlen($mail) > 254) {
@@ -132,6 +132,11 @@ class users
 
         $result->execute();
 
+        $query = "INSERT INTO follow (id_follower) VALUES (:user_id)";
+        $result = $this->conn->prepare($query);
+        $result->bindParam(':user_id', $user_id, PDO::PARAM_INT);
+        $result->execute();
+
         if ($result) {
             return http_response_code(201);
         } else {
@@ -140,17 +145,17 @@ class users
     }
 
     /**
-     * Searches for a user by using his @username, or his 
-     * @param string $username @username or just the user's name 
+     * Searches for a user by using his @username, or his  name
+     * @param string $user @username or just the user's name 
      * 
      * @return mixed either an array containing the fetched request, or an http response code
      */
-    public function search_username(string $username)
+    public function search_user(string $user)
     {
-        $query = "SELECT * FROM user WHERE username LIKE '%:username%' OR LIKE '%:name%' LIMIT 20";
+        $query = "SELECT DISTINCT * FROM user WHERE username LIKE '%:username%' OR name LIKE '%:name%' LIMIT 20";
         $result = $this->conn->prepare($query);
-        $result->bindParam(':username', $username);
-        $result->bindParam(':name', $username);
+        $result->bindParam(':username', $user);
+        $result->bindParam(':name', $user);
         $result->execute();
 
         if ($result) {
@@ -186,7 +191,7 @@ class users
      * 
      * @return mixed either an array containing the fetched request, or an http response code
      */
-    public function get_user_id(int $user_id)
+    public function get_user_id(int $user_id): mixed
     {
         $query = "SELECT * FROM user WHERE id = ':user_id'";
         $result = $this->conn->prepare($query);
@@ -207,7 +212,7 @@ class users
      * 
      * @return string http response code
      */
-    function change_password(int $user_id, string $password)
+    function change_password(int $user_id, string $password): string
     {
 
         // Password hash ripemd160..
@@ -235,7 +240,7 @@ class users
      * 
      * @return string http response code
      */
-    function change_name(int $user_id, string $name)
+    function change_name(int $user_id, string $name): string
     {
 
         if (strlen($name) < 1) return http_response_code(400);
@@ -260,7 +265,7 @@ class users
      * 
      * @return string http response code
      */
-    function change_username(int $user_id, string $username)
+    function change_username(int $user_id, string $username): string
     {
 
         if (strlen($username) < 3) return http_response_code(400);
@@ -285,7 +290,7 @@ class users
      * 
      * @return string http response code
      */
-    function change_theme(int $user_id, string $darkmode)
+    function change_theme(int $user_id, string $darkmode): string
     {
 
         if ($darkmode == 'white' || $darkmode == 'dark' || $darkmode == 'auto') {
@@ -312,7 +317,7 @@ class users
      * 
      * @return string http response code
      */
-    function change_language(int $user_id, string $lang)
+    function change_language(int $user_id, string $lang): string
     {
         $result = $this->conn->prepare("UPDATE preferences SET lang = :lang WHERE id_user = :user_id");
 
