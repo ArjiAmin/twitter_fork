@@ -16,6 +16,9 @@
 
 include_once './models/connect.models.php';
 
+/**
+ * class user modifies or simply queries informations about a user or users
+ */
 class users
 {
     private $tweet_connection;
@@ -28,7 +31,14 @@ class users
         $this->conn = $this->tweet_connection->pdo_connection();
     }
 
-    public function exist_user($mail, $username)
+    /**
+     * Check's if the user exists
+     * @param string $mail email
+     * @param string $username  username
+     * 
+     * @return Boolean
+     */
+    public function user_exists(string $mail, string $username)
     {
         $result = $this->conn->prepare("SELECT COUNT(*) FROM user WHERE mail = :mail OR username = :username");
         $result->bindParam(':mail', $mail);
@@ -43,23 +53,30 @@ class users
         return $result > 0;
     }
 
-    public function set_user($mail, $name, $username, $birthday, $password)
+    /**
+     * Sets the user in the database, name is an optional @param
+     * @param string $mail email
+     * @param string $username the user's @username is unique
+     * @param string $birthday the birthday date in this format yyyy-mm-dd
+     * @param string $password will be hashed with 'ripemd160'
+     * @param string|null $name will be displayed above the @username, if null, the name will become the @username (optional)
+     * 
+     * @return string http response code
+     */
+    public function set_user(string $mail, string $username, string $birthday, string $password, string $name = null)
     {
-        $array = [$mail, $name, $username, $birthday, $password];
-
-        if (empty($array) || count($array) < 5) return http_response_code(400);
-        for ($i = 0; $i < count($array); $i++) {
-            if (!isset($array[$i])) return http_response_code(400);
-        };
-
         // Check if the email is valid
         if (!filter_var($mail, FILTER_VALIDATE_EMAIL) || strlen($mail) > 254) {
             return http_response_code(400);
         };
 
+        // Check's the lenght of the username
+        if (strlen($username) < 3) return http_response_code(400);
+        if (!$name) $name = $username;
+
         // Check if the user exists, we do not want multiple users
         // with the same email/@username
-        if ($this->exist_user($mail, $username)) return http_response_code(409);
+        if ($this->user_exists($mail, $username)) return http_response_code(409);
 
 
         // Check if the user is over 18 Years old.
@@ -68,6 +85,9 @@ class users
             return http_response_code(400);
         };
 
+        // Password hash ripemd160..
+        if (strlen($password) < 8) return http_response_code(400);
+        $password = hash('ripemd160', 'vive le projet tweet_academy');
 
         $query = "INSERT INTO user (mail, name, username, birthday, password)
         VALUES (:mail, :name, :username, :birthday, :password)";
@@ -88,8 +108,13 @@ class users
         };
     }
 
-    // For the "Trending" tab.
-    public function search_username($username)
+    /**
+     * Searches for a user by using his @username, or his 
+     * @param string $username @username or just the user's name 
+     * 
+     * @return mixed either an array containing the fetched request, or an http response code
+     */
+    public function search_username(string $username)
     {
         $query = "SELECT * FROM user WHERE username LIKE '%:username%' OR LIKE '%:name%' LIMIT 20";
         $result = $this->conn->prepare($query);
@@ -100,11 +125,17 @@ class users
         if ($result) {
             return $result->fetchAll(PDO::FETCH_ASSOC);
         } else {
-            return http_response_code(500);
+            return http_response_code(404);
         };
     }
 
-    public function get_username($username)
+    /**
+     * Searches the exact @username
+     * @param string $username a @username
+     * 
+     * @return mixed either an array containing the fetched request, or an http response code
+     */
+    public function get_username(string $username)
     {
         $query = "SELECT * FROM user WHERE username = ':username'";
         $result = $this->conn->prepare($query);
@@ -114,26 +145,45 @@ class users
         if ($result) {
             return $result->fetchAll(PDO::FETCH_ASSOC);
         } else {
-            return http_response_code(500);
+            return http_response_code(404);
         };
     }
 
-    public function get_user_id($username)
+    /**
+     * Searches the exact user id
+     * @param int $user_id the user's id
+     * 
+     * @return mixed either an array containing the fetched request, or an http response code
+     */
+    public function get_user_id(int $user_id)
     {
-        $query = "SELECT * FROM user WHERE username = ':username'";
+        $query = "SELECT * FROM user WHERE id = ':user_id'";
         $result = $this->conn->prepare($query);
-        $result->bindParam(':username', $username);
+        $result->bindParam(':user_id', $user_id);
         $result->execute();
 
         if ($result) {
             return $result->fetchAll(PDO::FETCH_ASSOC);
         } else {
-            return http_response_code(500);
+            return http_response_code(404);
         };
     }
 
-    function change_password($user_id, $password)
+    /**
+     * Changes a specific user's password, the password will be hashed to ripemd160 before being changed
+     * @param int $user_id the user's id
+     * @param string $password the user's password, not hashed
+     * 
+     * @return string http response code
+     */
+    function change_password(int $user_id, string $password)
     {
+
+        // Password hash ripemd160..
+        if (strlen($password) < 8) return http_response_code(400);
+        $password = hash('ripemd160', 'vive le projet tweet_academy');
+
+
         $result = $this->conn->prepare("UPDATE user SET password = :password WHERE id = :user_id");
 
         $result->bindParam(':password', $password);
@@ -147,8 +197,18 @@ class users
         };
     }
 
-    function change_name($user_id, $name)
+    /**
+     * Changes a specific user's name
+     * @param int $user_id user id
+     * @param string $name displayed above the @username
+     * 
+     * @return string http response code
+     */
+    function change_name(int $user_id, string $name)
     {
+
+        if (strlen($name) < 1) return http_response_code(400);
+
         $result = $this->conn->prepare("UPDATE user SET name = :name WHERE id = :user_id");
 
         $result->bindParam(':name', $name);
@@ -162,5 +222,28 @@ class users
         };
     }
 
-    
+    /**
+     * Changes a specific user's @username
+     * @param int $user_id user id
+     * @param string $username 
+     * 
+     * @return string http response code
+     */
+    function change_username(int $user_id, string $username)
+    {
+
+        if (strlen($username) < 3) return http_response_code(400);
+
+        $result = $this->conn->prepare("UPDATE user SET username = :username WHERE id = :user_id");
+
+        $result->bindParam(':username', $username);
+        $result->bindParam(':user_id', $user_id);
+        $result->execute();
+
+        if ($result) {
+            return http_response_code(201);
+        } else {
+            return http_response_code(500);
+        };
+    }
 }

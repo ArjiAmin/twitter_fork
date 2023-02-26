@@ -1,5 +1,8 @@
 <?php
 
+/**
+ * class db_tweet_conn Simply makes the connection to the database.
+ */
 class db_tweet_conn
 {
 
@@ -32,20 +35,11 @@ class db_tweet_conn
     }
 
 
+    /**
+     * @return PDOconnection
+     */
     public function pdo_connection()
     {
         return $this->conn;
-    }
-
-    public function pdo_query($string)
-    {
-        try {
-            if (!$string) return false;
-            $result = $this->conn->query($string);
-            return $result->fetchAll();
-        } catch (PDOException $e) {
-            echo "Error:" . $e->getMessage() . "<br/>";
-            return false;
-        };
     }
 };
