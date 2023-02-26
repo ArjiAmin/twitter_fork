@@ -32,16 +32,34 @@ class users
     }
 
     /**
-     * Check's if the user exists
+     * Chek's if an email already exists in the database
      * @param string $mail email
+     * 
+     * @return Boolean
+     */
+    public function mail_exists(string $mail)
+    {
+        $result = $this->conn->prepare("SELECT COUNT(*) FROM user WHERE mail = :mail");
+        $result->bindParam(':mail', $mail);
+
+        $result->execute();
+
+        $result = $result->fetchColumn();
+
+        // Return true if > 0, false otherwise :p
+        // Explaining for Robin.
+        return $result > 0;
+    }
+
+    /**
+     * Check's if a @username already exists in the database
      * @param string $username  username
      * 
      * @return Boolean
      */
-    public function user_exists(string $mail, string $username)
+    public function username_exists(string $username)
     {
-        $result = $this->conn->prepare("SELECT COUNT(*) FROM user WHERE mail = :mail OR username = :username");
-        $result->bindParam(':mail', $mail);
+        $result = $this->conn->prepare("SELECT COUNT(*) FROM user WHERE username = :username");
         $result->bindParam(':username', $username);
 
         $result->execute();
@@ -76,8 +94,8 @@ class users
 
         // Check if the user exists, we do not want multiple users
         // with the same email/@username
-        if ($this->user_exists($mail, $username)) return http_response_code(409);
-
+        if ($this->username_exists($username)) return http_response_code(409);
+        if ($this->mail_exists($mail)) return http_response_code(409);
 
         // Check if the user is over 18 Years old.
         $age = date_diff(date_create($birthday), date_create('now'))->y; // ->y = Year.
