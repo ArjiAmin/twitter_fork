@@ -63,7 +63,7 @@ class users
      * 
      * @return string http response code
      */
-    public function set_user(string $mail, string $username, string $birthday, string $password, string $name = null)
+    public function set_user(string $mail, string $username, string $birthday, string $password, string $name = null,)
     {
         // Check if the email is valid
         if (!filter_var($mail, FILTER_VALIDATE_EMAIL) || strlen($mail) > 254) {
@@ -89,8 +89,8 @@ class users
         if (strlen($password) < 8) return http_response_code(400);
         $password = hash('ripemd160', 'vive le projet tweet_academy');
 
-        $query = "INSERT INTO user (mail, name, username, birthday, password)
-        VALUES (:mail, :name, :username, :birthday, :password)";
+        $query = "INSERT INTO user (mail, name, username, birthday, password, preferences)
+        VALUES (:mail, :name, :username, :birthday, :password, :preferences)";
         $result = $this->conn->prepare($query);
 
         $result->bindParam(':mail', $mail);
@@ -98,6 +98,19 @@ class users
         $result->bindParam(':username', $username);
         $result->bindParam(':birthday', $birthday);
         $result->bindParam(':password', $password);
+        $result->bindValue(':preferences', null, PDO::PARAM_NULL);
+
+        $result->execute();
+
+        $user_id = $this->conn->lastInsertId();
+
+        $query = "INSERT INTO preferences (id_user, darkmode, lang)
+        VALUES (:id_user, :darkmode, :lang)";
+        $result = $this->conn->prepare($query);
+
+        $result->bindParam(':id_user', $user_id);
+        $result->bindParam(':darkmode', 'auto');
+        $result->bindValue(':lang', null, PDO::PARAM_NULL);
 
         $result->execute();
 
@@ -237,6 +250,55 @@ class users
         $result = $this->conn->prepare("UPDATE user SET username = :username WHERE id = :user_id");
 
         $result->bindParam(':username', $username);
+        $result->bindParam(':user_id', $user_id);
+        $result->execute();
+
+        if ($result) {
+            return http_response_code(201);
+        } else {
+            return http_response_code(500);
+        };
+    }
+
+    /**
+     * Changes the user's background color theme to either white or dark
+     * @param int $user_id
+     * @param string $darkmode Has to be either 'white', 'dark' or 'auto'
+     * 
+     * @return string http response code
+     */
+    function change_theme(int $user_id, string $darkmode)
+    {
+
+        if ($darkmode == 'white' || $darkmode == 'dark' || $darkmode == 'auto') {
+            return http_response_code(400);
+        };
+
+        $result = $this->conn->prepare("UPDATE preferences SET darkmode = :darkmode WHERE id_user = :user_id");
+
+        $result->bindParam(':darkmode', $darkmode);
+        $result->bindParam(':user_id', $user_id);
+        $result->execute();
+
+        if ($result) {
+            return http_response_code(201);
+        } else {
+            return http_response_code(500);
+        };
+    }
+
+    /**
+     * Changes the user's language
+     * @param int $user_id
+     * @param string $lang
+     * 
+     * @return string http response code
+     */
+    function change_language(int $user_id, string $lang)
+    {
+        $result = $this->conn->prepare("UPDATE preferences SET lang = :lang WHERE id_user = :user_id");
+
+        $result->bindParam(':lang', $lang);
         $result->bindParam(':user_id', $user_id);
         $result->execute();
 
