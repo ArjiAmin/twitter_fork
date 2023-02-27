@@ -212,7 +212,7 @@ class users
      * 
      * @return string http response code
      */
-    function change_password(int $user_id, string $password): string
+    public function change_password(int $user_id, string $password): string
     {
 
         // Password hash ripemd160..
@@ -265,7 +265,7 @@ class users
      * 
      * @return string http response code
      */
-    function change_username(int $user_id, string $username): string
+    public function change_username(int $user_id, string $username): string
     {
 
         if (strlen($username) < 3) return http_response_code(400);
@@ -290,7 +290,7 @@ class users
      * 
      * @return string http response code
      */
-    function change_theme(int $user_id, string $darkmode): string
+    public function change_theme(int $user_id, string $darkmode): string
     {
 
         if ($darkmode == 'white' || $darkmode == 'dark' || $darkmode == 'auto') {
@@ -317,7 +317,7 @@ class users
      * 
      * @return string http response code
      */
-    function change_language(int $user_id, string $lang): string
+    public function change_language(int $user_id, string $lang): string
     {
         $result = $this->conn->prepare("UPDATE preferences SET lang = :lang WHERE id_user = :user_id");
 
