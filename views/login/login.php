@@ -55,6 +55,8 @@
                                     </div>
                                 </div>
                             </div>
+
+                            <div class="text-center register-text"><span>You don't have an account? <a href="#">Register here</a></span></div>
                         </form>
                     </div>
                 </div>
