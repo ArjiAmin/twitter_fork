@@ -16,7 +16,7 @@ class db_tweet_conn
     private function connect()
     {
         try {
-            $people_json = file_get_contents("./config.json");
+            $people_json = file_get_contents($_SERVER['DOCUMENT_ROOT'] . "/config.json");
             $decoded_json = json_decode($people_json, false);
 
             $host = $decoded_json->host;

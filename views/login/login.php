@@ -6,12 +6,21 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Twitter - login</title>
+
+    <!-- Ajax -->
+    <script src="https://code.jquery.com/jquery-3.3.1.min.js" integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8=" crossorigin="anonymous" defer></script>
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
-    <link rel="stylesheet" href="./views/login/style.css">
+
+    <!-- css -->
+    <link rel="stylesheet" href="/views/login/style.css">
     <link rel="icon" type="image/x-icon" href="/views/favicon.ico">
+
+    <!-- Scripts -->
     <script src="/views/login/focus.js" defer></script>
     <script src="/views/login/requests.js" defer></script>
 </head>
@@ -45,8 +54,8 @@
                                 <input type="password" class="form-control" id="password">
                             </div>
 
-                            <div class="col-lg-12">
-                                <div class="col-lg-6 login-text">
+                            <div class="col-lg-12 login-text-container">
+                                <div class="col-lg-6 login-text" id="login-text">
                                     <!-- If error show here -->
                                 </div>
                                 <div class="">
@@ -63,10 +72,6 @@
                 <div class="col-lg-3 col-md-2"></div>
             </div>
         </div>
-
-
-
-
 
 </body>
 

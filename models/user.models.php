@@ -14,7 +14,7 @@
 // | preferences | int          | YES  | MUL | NULL              |                                               |
 // +-------------+--------------+------+-----+-------------------+-----------------------------------------------+
 
-include_once './models/connect.models.php';
+require_once '../models/connect.models.php';
 
 /**
  * class user modifies or simply queries informations about a user or users
@@ -152,7 +152,7 @@ class users
      */
     public function search_user(string $user): mixed
     {
-        $query = "SELECT DISTINCT * FROM user WHERE username LIKE '%:username%' OR name LIKE '%:name%' LIMIT 20";
+        $query = "SELECT DISTINCT * FROM user WHERE username LIKE %:username% OR name LIKE %:name% LIMIT 20";
         $result = $this->conn->prepare($query);
         $result->bindParam(':username', $user);
         $result->bindParam(':name', $user);
@@ -173,7 +173,7 @@ class users
      */
     public function get_username(string $username): mixed
     {
-        $query = "SELECT * FROM user WHERE username = ':username'";
+        $query = "SELECT * FROM user WHERE username = :username";
         $result = $this->conn->prepare($query);
         $result->bindParam(':username', $username);
         $result->execute();
@@ -191,9 +191,9 @@ class users
      * 
      * @return mixed either an array containing the fetched request, or an http response code
      */
-    public function get_user_id(int $user_id): mixed
+    public function get_user_from_id(int $user_id): mixed
     {
-        $query = "SELECT * FROM user WHERE id = ':user_id'";
+        $query = "SELECT * FROM user WHERE id = :user_id";
         $result = $this->conn->prepare($query);
         $result->bindParam(':user_id', $user_id);
         $result->execute();
@@ -202,6 +202,36 @@ class users
             return $result->fetchAll(PDO::FETCH_ASSOC);
         } else {
             return http_response_code(404);
+        };
+    }
+
+
+    /**
+     * Check's if the password corresponds to the saved and hashed password 
+     * from the database
+     * @param int $user_id
+     * @param string $password has to be unhashed
+     * 
+     * @return bool true if the password matches this user, false otherwise
+     */
+    public function check_password(int $user_id, string $password): bool
+    {
+        // Password hash ripemd160..
+        // if (strlen($password) < 8) return http_response_code(400);
+        $password = hash('ripemd160', 'vive le projet tweet_academy');
+
+
+        $result = $this->conn->prepare("SELECT password from user WHERE id = :user_id");
+
+        $result->bindParam(':user_id', $user_id);
+        $result->execute();
+
+        $result = $result->fetchAll(PDO::FETCH_ASSOC);
+
+        if ($result[0]["password"] == $password) {
+            return true;
+        } else {
+            return false;
         };
     }
 
@@ -240,7 +270,7 @@ class users
      * 
      * @return string http response code
      */
-    function change_name(int $user_id, string $name): string
+    public function change_name(int $user_id, string $name): string
     {
 
         if (strlen($name) < 1) return http_response_code(400);

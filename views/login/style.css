@@ -83,7 +83,6 @@ label {
     color: #1DA1F2;
     font-size: 12px;
     transition: transform 0.2s ease-in-out;
-
 }
 
 
@@ -105,10 +104,21 @@ label {
     background-color: rgba(230, 240, 240, 0.9);
 }
 
+.login-text-container {
+    position: relative;
+}
 .login-text {
+    position: absolute;
+    top: -25px;
+    font-size: 10px;
     text-align: left;
     padding-left: 0px;
-    color: #A2A4A4;
+    color: rgb(113, 118, 123);
+}
+
+.login-text.focus {
+    transform: translate(5px) !important;
+    transition: transform 0.2s ease-in-out !important;
 }
 
 .register-text {
