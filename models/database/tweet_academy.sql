@@ -10,6 +10,10 @@ CREATE TABLE IF NOT EXISTS user (
     birthday DATE NOT NULL,
     password VARCHAR(255) NOT NULL,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    avatar VARCHAR(2000) DEFAULT NULL,
+    banner VARCHAR(2000) DEFAULT NULL,
+    bio VARCHAR(160) DEFAULT NULL,
+    location VARCHAR(100) DEFAULT NULL,
     preferences INT
 );
 
@@ -21,17 +25,16 @@ CREATE TABLE IF NOT EXISTS preferences (
     lang VARCHAR(255)
 );
 
-ALTER TABLE user
-ADD FOREIGN KEY (preferences) REFERENCES preferences(id);
+ALTER TABLE user ADD FOREIGN KEY (preferences) REFERENCES preferences(id);
 
 CREATE TABLE IF NOT EXISTS tweets (
-        id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
-        id_user INT NOT NULL,
-        message VARCHAR(140),
-        date DATETIME DEFAULT CURRENT_TIMESTAMP,
-        parent INT,
-        FOREIGN KEY (parent) REFERENCES tweets(id)
-    );
+    id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
+    id_user INT NOT NULL,
+    message VARCHAR(140),
+    date DATETIME DEFAULT CURRENT_TIMESTAMP,
+    parent INT,
+    FOREIGN KEY (parent) REFERENCES tweets(id)
+);
 
 CREATE TABLE IF NOT EXISTS image (
     id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
