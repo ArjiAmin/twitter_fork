@@ -105,7 +105,7 @@ class users
 
         // Password hash ripemd160..
         if (strlen($password) < 8) return http_response_code(400);
-        $password = hash('ripemd160', 'vive le projet tweet_academy');
+        $password = hash('ripemd160',  $password . 'vive le projet tweet_academy');
 
         $query = "INSERT INTO user (mail, name, username, birthday, password, preferences)
         VALUES (:mail, :name, :username, :birthday, :password, :preferences)";
@@ -214,21 +214,20 @@ class users
      * 
      * @return bool true if the password matches this user, false otherwise
      */
-    public function check_password(int $user_id, string $password): bool
+    public function check_password(int $user_id, string $password)
     {
         // Password hash ripemd160..
         // if (strlen($password) < 8) return http_response_code(400);
-        $password = hash('ripemd160', 'vive le projet tweet_academy');
+        $password = hash('ripemd160',  $password . 'vive le projet tweet_academy');
 
-
-        $result = $this->conn->prepare("SELECT password from user WHERE id = :user_id");
+        $result = $this->conn->prepare("SELECT password FROM user WHERE id = :user_id");
 
         $result->bindParam(':user_id', $user_id);
         $result->execute();
 
         $result = $result->fetchAll(PDO::FETCH_ASSOC);
 
-        if ($result[0]["password"] == $password) {
+        if ($result[0]["password"] === $password) {
             return true;
         } else {
             return false;
@@ -247,7 +246,7 @@ class users
 
         // Password hash ripemd160..
         if (strlen($password) < 8) return http_response_code(400);
-        $password = hash('ripemd160', 'vive le projet tweet_academy');
+        $password = hash('ripemd160',  $password . 'vive le projet tweet_academy');
 
 
         $result = $this->conn->prepare("UPDATE user SET password = :password WHERE id = :user_id");

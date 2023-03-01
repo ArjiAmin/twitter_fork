@@ -36,8 +36,6 @@ $("#login-btn").click(function (e) {
             password
         }, success: function (response) {
 
-            console.log(response);
-
             if (response === "invalid username") {
                 return login_text("Your username does not exist!", "red");
             };
@@ -46,13 +44,13 @@ $("#login-btn").click(function (e) {
                 return login_text("Your password is invalid!", "red");
             };
 
-            if (response === "error") {
-                return login_text("Something went wrong, please retry later.", "yellow");
+            if (response === "ok") {
+                window.location.href = "/";
+                return location.reload();
             };
 
-            if(response === "ok") {
-                reload();
-            };
+            return login_text("Something went wrong, please retry later.", "yellow");
+
 
         },
     });
