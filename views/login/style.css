@@ -90,6 +90,7 @@ label {
     outline-style: none;
     box-shadow: none;
     width: 60%;
+    margin-top: 5%;
     margin-left: 20%;
     margin-right: 20%;
     margin-bottom: 10%;
@@ -102,15 +103,21 @@ label {
 
 #login-btn:hover {
     background-color: rgba(230, 240, 240, 0.9);
+    border-color: linear-gradient(45deg, blue, red);
+}
+
+#login-btn:disabled {
+    background-color: rgba(230, 240, 240, 0.7);
 }
 
 .login-text-container {
     position: relative;
 }
+
 .login-text {
     position: absolute;
     top: -25px;
-    font-size: 10px;
+    font-size: 16px;
     text-align: left;
     padding-left: 0px;
     color: rgb(113, 118, 123);
@@ -124,14 +131,17 @@ label {
 .register-text {
     padding-bottom: 20px;
 }
+
 .register-text span {
     font-size: 13px;
     font-weight: 300;
     color: rgb(113, 118, 123);
 }
+
 .register-text a {
     color: #1DA1F2;
 }
+
 .register-text a:hover {
     cursor: pointer;
 }

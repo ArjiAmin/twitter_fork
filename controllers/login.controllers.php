@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-require_once '../models/user.models.php';
+require_once $_SERVER['DOCUMENT_ROOT'] . '/models/user.models.php';
 try {
 
     $username = $_POST["username"];

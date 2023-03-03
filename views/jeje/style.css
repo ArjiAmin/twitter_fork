@@ -1,0 +1,258 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+a.link {
+    cursor: pointer !important;
+}
+
+body {
+    --twitter-color: #50b7f5;
+    --twitter-background: #e6ecf0;
+}
+
+.sidebarOption {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.sidebarOption .material-icons,
+.fa-twitter {
+    padding: 20px;
+}
+
+.sidebarOption h2 {
+
+    font-weight: 800;
+    font-size: 20px;
+    margin-right: 20px;
+}
+
+.sidebarOption:hover {
+
+    background-color: var(--twitter-background);
+    border-radius: 30px;
+    color: var(--twitter-color);
+    transition: color 100ms ease-out;
+}
+
+.sidebarOption.active {
+    color: var(--twitter-color);
+}
+
+.sidebar__tweet {
+    width: 100%;
+    background-color: var(--twitter-color);
+    border: none;
+    color: white;
+    font-weight: 900;
+    border-radius: 30px;
+    height: 50px;
+    margin-top: 20px;
+}
+
+body {
+    display: flex;
+    height: 100vh;
+    max-width: 1300px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 10px;
+}
+
+.sidebar {
+    border-right: 1px solid var(--twitter-background);
+    flex: 0.2;
+    min-width: 220px;
+    margin-top: 20px;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.fa-twitter {
+    color: var(--twitter-color);
+    font-size: 30px;
+}
+
+header {
+
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background: #f4f8fb;
+    display: flex;
+}
+
+header aside {
+
+    width: 15%;
+    height: 100%;
+    background: #fff;
+    padding: 15px 0px 15px 30px;
+}
+
+header section {
+
+    position: relative;
+    width: 85%;
+    height: 100%;
+}
+
+header section nav {
+
+    width: 100%;
+    height: 8%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+}
+
+header section nav ul {
+
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+header section nav ul li {
+
+    padding: 3px 25px 3px 0px;
+}
+
+header section nav ul li a {
+
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    color: #000;
+    transition: 3s-linear;
+}
+
+header section nav li a:hover {
+
+    color: gray;
+}
+
+header section nav .search_bar {
+
+    width: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f7f8fb;
+    padding: 8px 15px;
+    border-radius: 5px;
+}
+
+header section nav .search_bar input {
+
+    width: 90%;
+    padding: 3px 15px;
+    border: none;
+    outline: none;
+    font-size: 12px;
+    background: none;
+}
+
+.search_bar .bi {
+
+    font-size: 14px;
+
+}
+
+.user {
+
+    display: flex;
+    align-items: center;
+}
+
+.user img {
+
+    margin-left: 10px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+}
+
+
+section .profile_post_follow_bx {
+    position: relative;
+    top: 18%;
+    width: 100%;
+    height: 73%;
+    border: 1px solid #000;
+    display: flex;
+
+}
+
+header section .profile_post_follow_bx .profile_bx {
+
+    width: 250px;
+    height: auto;
+    border: 1px solid #000;
+
+}
+
+header section .profile_post_follow_bx .profile_bx .profile_card {
+
+    position: relative;
+    width: 100%;
+    height: auto;
+    background: #fff;
+    box-shadow: 0px 0px 30px rgb(0, 0, 0, .2);
+    padding: 15px 10px 0px 10px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+}
+
+header section .profile_post_follow_bx .profile_bx .profile_card .profile_img {
+
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+
+}
+
+header section .profile_post_follow_bx .profile_bx .profile_card h5 {
+
+    font-weight: 600;
+    margin-top: 10px;
+
+}
+
+header section .profile_post_follow_bx .profile_bx .profile_card h6 {
+
+    color: rgb(0, 0, 0, .3);
+    font-size: 10px;
+    padding: 2px 0px;
+}
+
+
+header section .profile_post_follow_bx .profile_bx .profile_card h6 .data {
+
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+header section .profile_post_follow_bx .profile_bx .profile_card h6 .data .data_card {
+
+    width: 33.33%;
+}
+
+header section .profile_post_follow_bx .profile_bx .profile_card h6 .data .data_card:nth-child(2) {
+
+    border-left: 1px solid rgb(0, 0, 0, 0.1);
+    border-right: 1px solid rgb(0, 0, 0, 0.1);
+}

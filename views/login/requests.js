@@ -23,8 +23,9 @@ $("#login-btn").click(function (e) {
     let password = $("#password").val();
 
     if (!username || !password) {
-        return login_text("Your username/password is incorrect!", "red");
+        return login_text("Please fill all of the input fields.", "Crimson");
     };
+
 
     if (username.length > 15) return login_text("Your username is too long!", "red");
 
@@ -50,8 +51,6 @@ $("#login-btn").click(function (e) {
             };
 
             return login_text("Something went wrong, please retry later.", "yellow");
-
-
         },
     });
 });

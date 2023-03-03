@@ -1,19 +1,22 @@
 <?php
 
 // user
-// +-------------+--------------+------+-----+-------------------+-----------------------------------------------+
-// | Field       | Type         | Null | Key | Default           | Extra                                         |
-// +-------------+--------------+------+-----+-------------------+-----------------------------------------------+
-// | id          | int          | NO   | PRI | NULL              | auto_increment                                |
-// | mail        | varchar(255) | NO   |     | NULL              |                                               |
-// | name        | varchar(255) | NO   |     | NULL              |                                               |
-// | username    | varchar(255) | NO   |     | NULL              |                                               |
-// | birthday    | date         | NO   |     | NULL              |                                               |
-// | password    | varchar(255) | NO   |     | NULL              |                                               |
-// | created_at  | datetime     | YES  |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED on update CURRENT_TIMESTAMP |
-// | preferences | int          | YES  | MUL | NULL              |                                               |
-// +-------------+--------------+------+-----+-------------------+-----------------------------------------------+
-
+// +-------------+---------------+------+-----+-------------------+-----------------------------------------------+
+// | Field       | Type          | Null | Key | Default           | Extra                                         |
+// +-------------+---------------+------+-----+-------------------+-----------------------------------------------+
+// | id          | int           | NO   | PRI | NULL              | auto_increment                                |
+// | mail        | varchar(255)  | NO   |     | NULL              |                                               |
+// | name        | varchar(255)  | NO   |     | NULL              |                                               |
+// | username    | varchar(255)  | NO   |     | NULL              |                                               |
+// | birthday    | date          | NO   |     | NULL              |                                               |
+// | password    | varchar(255)  | NO   |     | NULL              |                                               |
+// | created_at  | datetime      | YES  |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED on update CURRENT_TIMESTAMP |
+// | avatar      | varchar(2000) | YES  |     | NULL              |                                               |
+// | banner      | varchar(2000) | YES  |     | NULL              |                                               |
+// | bio         | varchar(2000) | YES  |     | NULL              |                                               |
+// | location    | varchar(100)  | YES  |     | NULL              |                                               |
+// | preferences | int           | YES  | MUL | NULL              |                                               |
+// +-------------+---------------+------+-----+-------------------+-----------------------------------------------+
 require_once '../models/connect.models.php';
 
 /**
@@ -78,10 +81,11 @@ class users
      * @param string $birthday the birthday date in this format yyyy-mm-dd
      * @param string $password will be hashed with 'ripemd160'
      * @param string|null $name will be displayed above the @username, if null, the name will become the @username (optional)
+     * @param string|null $bio will be displayed in the user's profile (optional)
      * 
      * @return string http response code
      */
-    public function set_user(string $mail, string $username, string $birthday, string $password, string $name = null): string
+    public function set_user(string $mail, string $username, string $birthday, string $password, string $bio = null, string $name = null): string
     {
         // Check if the email is valid
         if (!filter_var($mail, FILTER_VALIDATE_EMAIL) || strlen($mail) > 254) {
@@ -107,14 +111,15 @@ class users
         if (strlen($password) < 8) return http_response_code(400);
         $password = hash('ripemd160',  $password . 'vive le projet tweet_academy');
 
-        $query = "INSERT INTO user (mail, name, username, birthday, password, preferences)
-        VALUES (:mail, :name, :username, :birthday, :password, :preferences)";
+        $query = "INSERT INTO user (mail, name, username, birthday, password, bio, preferences)
+        VALUES (:mail, :name, :username, :birthday, :password, :bio, :preferences)";
         $result = $this->conn->prepare($query);
 
         $result->bindParam(':mail', $mail);
         $result->bindParam(':name', $name);
         $result->bindParam(':username', $username);
         $result->bindParam(':birthday', $birthday);
+        $result->bindParam(':bio', $bio);
         $result->bindParam(':password', $password);
         $result->bindValue(':preferences', null, PDO::PARAM_NULL);
 
@@ -127,14 +132,17 @@ class users
         $result = $this->conn->prepare($query);
 
         $result->bindParam(':id_user', $user_id);
-        $result->bindParam(':darkmode', 'auto');
+        $result->bindValue(':darkmode', 'auto');
         $result->bindValue(':lang', null, PDO::PARAM_NULL);
 
         $result->execute();
 
-        $query = "INSERT INTO follow (id) VALUES (:user_id)";
+        $query = "INSERT INTO follow (id, id_follower, id_following) VALUES (:user_id, :id_follower, :id_following)";
         $result = $this->conn->prepare($query);
+
         $result->bindParam(':user_id', $user_id, PDO::PARAM_INT);
+        $result->bindParam(':id_follower', $user_id, PDO::PARAM_INT);
+        $result->bindParam(':id_following', $user_id, PDO::PARAM_INT);
         $result->execute();
 
         if ($result) {
