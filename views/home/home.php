@@ -6,8 +6,6 @@ if (!isset($_SESSION['username'])) {
     header('Location: /');
 };
 ?>
-
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -15,84 +13,414 @@ if (!isset($_SESSION['username'])) {
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Homepage</title>
+    <title>Home / Twitter</title>
 
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer">
-
-    <!-- CSS -->
+    <!-- Css -->
     <link rel="stylesheet" href="style.css">
+
+    <!-- Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.min.css">
+
+    <!-- Fonts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 
     <!-- Ajax -->
     <script src="https://code.jquery.com/jquery-3.3.1.min.js" integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8=" crossorigin="anonymous" defer></script>
 
-    <link rel="icon" type="image/x-icon" href="/views/favicon.ico">
-    <!-- Scripts -->
-    <script src="/views/home/requests.js" defer></script>
 
+    <!-- Scripts -->
+    <script src="script.js" defer></script>
+    <script src="requests.js" defer></script>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Roboto:100,300,300i,400,500,700,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:200,300,400,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Josefin+Sans|Quicksand:300,400,500|Raleway:200,300,400,500&display=swap" rel="stylesheet">
+
+    <!-- page icon -->
+    <link rel="icon" type="image/x-icon" href="/views/favicon.ico">
 </head>
 
 <body>
-    <?php
-    // echo 'Welcome, ' . $_SESSION['username'] . '!<br>';
-    ?>
+    <section class="main">
+        <div class="left">
+            <div>
+                <i class="fab fa-twitter logo"></i>
+            </div>
 
-    <div class="col-lg-12 logout-button-container">
-        <button type="button" id="logout-btn" class="lougout-btn">LOGOUT</button>
-    </div>
-    <div class="sidebar">
-        <i class="fab fa-twitter"></i>
-        <div class="sidebarOption active">
-            <span class="material-icons">home</span>
-            <h2>Home</h2>
+            <a>
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a>
+                <i class="fas fa-hashtag"></i>
+                <span>Explore</span>
+            </a>
+            <a>
+                <i class="far fa-bell"></i>
+                <span>Notifications</span>
+            </a>
+            <a>
+                <i class="far fa-envelope"></i>
+                <span>Messages</span>
+            </a>
+            <a>
+                <i class="far fa-bookmark"></i>
+                <span>Bookmarks</span>
+            </a>
+            <a>
+                <i class="far fa-list-alt"></i>
+                <span>Lists</span>
+            </a>
+            <a>
+                <img src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png" alt="">
+                <span><?php echo "@" . $_SESSION['username']; ?></span>
+            </a>
+            <a>
+                <i class="fas fa-plug"></i>
+                <span>Disconnect</span>
+            </a>
+            <a href="#inp" class="left-tweet">
+                Tweet
+            </a>
         </div>
+        <div class="mid">
+            <div class="mid-1">
+                <h2>Home</h2>
+                <i class="fas fa-star-of-life"></i>
+            </div>
+            <div class="mid-2">
+                <div class="mid-2-1">
+                    <img class="img" src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png" alt="">
+                </div>
+                <div class="mid-2-2">
+                    <div class="mid-input">
+                        <input class="inp" id="inp" type="text" placeholder="What's happening?">
+                    </div>
+                    <div class="mid-icon">
+                        <div>
+                            <i class="far fa-image"></i>
+                            <span>GIF</span>
+                            <i class="fas fa-poll-h"></i>
+                            <i class="far fa-smile"></i>
+                        </div>
+                        <div>
+                            <i class="far fa-circle cr"></i>
+                            <i class="fas fa-plus pl"></i>
+                            <a class="mid-tweet">Tweet</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tweet flx">
+                <div class="tweet-1">
+                    <img class="img" src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png" alt="">
+                </div>
+                <div class="tweet-2">
+                    <div class="t-1">
+                        <span class="name">Turko</span>
+                        <span class="uname">@TurkoSharko</span>
+                        <span class="uname">7s</span>
+                    </div>
+                    <div class="t-2">
+                        <span class="content-2">Lorem ipsum dolor sit amet.</span>
+                    </div>
+                    <div class="t-3">
+                        <i class="far fa-comment"></i>
+                        <i class="fas fa-retweet rt"></i>
+                        <i class="far fa-heart fav"></i>
+                        <i class="fas fa-external-link-alt"></i>
+                    </div>
+                </div>
+            </div>
 
-        <div class="sidebarOption">
-            <span class="material-icons">tag</span>
-            <h2>Explore</h2>
-        </div>
+            <div class="tweet tb">
+                <div class="tweet-1">
+                    <img class="img" src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png" alt="">
+                </div>
+                <div class="tweet-2">
+                    <div class="t-1">
+                        <span class="name">Turko</span>
+                        <span class="uname">@TurkoSharko</span>
+                        <span class="uname">39s</span>
+                    </div>
+                    <div class="t-2">
+                        <span class="content">Ptn j'ai envie de bouffer la table</span>
+                    </div>
+                    <div class="t-3">
+                        <i class="far fa-comment"></i>
+                        <i class="fas fa-retweet rt"></i>
+                        <i class="far fa-heart fav"></i>
+                        <i class="fas fa-external-link-alt"></i>
+                    </div>
+                </div>
+            </div>
 
-        <div class="sidebarOption">
-            <span class="material-icons"> notifications </span>
-            <h2>Notifications</h2>
-        </div>
-        <div class="sidebarOption">
-            <span class="material-icons">chat</span>
-            <h2>chat</h2>
-        </div>
-        <div class="sidebarOption">
-            <span class="material-icons">bookmarks</span>
-            <h2>Bookmark</h2>
-        </div>
-        <div class="sidebarOption">
-            <span class="material-icons">person</span>
-            <h2>Profile</h2>
-        </div>
-        <div class="sidebarOption">
-            <span class="material-icons">more</span>
-            <h2>More</h2>
-        </div>
-        <button class="sidebar__tweet">Tweet</button>
-    </div>
-    <header>
-        <section>
-            <nav>
-                <ul>
-                    <li><a href="#">About</a></li>
-                    <li><a href="#">Help</a></li>
-                </ul>
-            </nav>
+            <div class="tweet tb">
+                <div class="tweet-1">
+                    <img class="img" src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png" alt="">
+                </div>
+                <div class="tweet-2">
+                    <div class="t-1">
+                        <span class="name">Turko</span>
+                        <span class="uname">@TurkoSharko</span>
+                        <span class="uname">3m</span>
+                    </div>
+                    <div class="t-2">
+                        <span class="content">Demain soir y'a blue lock ptn <span style="color:#00acee ">#Kawaii</span>
+                        </span>
+                    </div>
+                    <div class="t-3">
+                        <i class="far fa-comment"></i>
+                        <i class="fas fa-retweet rt"></i>
+                        <i class="far fa-heart fav"></i>
+                        <i class="fas fa-external-link-alt"></i>
+                    </div>
+                </div>
+            </div>
 
-        </section>
-    </header>
+            <div class="tweet tb">
+                <div class="tweet-1">
+                    <img class="img" src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png" alt="">
+                </div>
+                <div class="tweet-2">
+                    <div class="t-1">
+                        <span class="name">Turko</span>
+                        <span class="uname">@TurkoSharko</span>
+                        <span class="uname">3m</span>
+                    </div>
+                    <div class="t-2">
+                        <span class="content">Demain soir y'a blue lock ptn <span style="color:#00acee ">#Kawaii</span>
+                        </span>
+                    </div>
+                    <div class="t-3">
+                        <i class="far fa-comment"></i>
+                        <i class="fas fa-retweet rt"></i>
+                        <i class="far fa-heart fav"></i>
+                        <i class="fas fa-external-link-alt"></i>
+                    </div>
+                </div>
+            </div>
 
-    <section class="left_bar">
-        <div class="search_bar">
-            <span class="material-icons">search</span>
-            <input type="text" placeholder="Search on twitter">
+            <div class="tweet tb">
+                <div class="tweet-1">
+                    <img class="img" src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png" alt="">
+                </div>
+                <div class="tweet-2">
+                    <div class="t-1">
+                        <span class="name">Turko</span>
+                        <span class="uname">@TurkoSharko</span>
+                        <span class="uname">3m</span>
+                    </div>
+                    <div class="t-2">
+                        <span class="content">Demain soir y'a blue lock ptn <span style="color:#00acee ">#Kawaii</span>
+                        </span>
+                    </div>
+                    <div class="t-3">
+                        <i class="far fa-comment"></i>
+                        <i class="fas fa-retweet rt"></i>
+                        <i class="far fa-heart fav"></i>
+                        <i class="fas fa-external-link-alt"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tweet tb">
+                <div class="tweet-1">
+                    <img class="img" src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png" alt="">
+                </div>
+                <div class="tweet-2">
+                    <div class="t-1">
+                        <span class="name">Turko</span>
+                        <span class="uname">@TurkoSharko</span>
+                        <span class="uname">3m</span>
+                    </div>
+                    <div class="t-2">
+                        <span class="content">Demain soir y'a blue lock ptn <span style="color:#00acee ">#Kawaii</span>
+                        </span>
+                    </div>
+                    <div class="t-3">
+                        <i class="far fa-comment"></i>
+                        <i class="fas fa-retweet rt"></i>
+                        <i class="far fa-heart fav"></i>
+                        <i class="fas fa-external-link-alt"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tweet tb">
+                <div class="tweet-1">
+                    <img class="img" src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png" alt="">
+                </div>
+                <div class="tweet-2">
+                    <div class="t-1">
+                        <span class="name">Turko</span>
+                        <span class="uname">@TurkoSharko</span>
+                        <span class="uname">3m</span>
+                    </div>
+                    <div class="t-2">
+                        <span class="content">Demain soir y'a blue lock ptn <span style="color:#00acee ">#Kawaii</span>
+                        </span>
+                    </div>
+                    <div class="t-3">
+                        <i class="far fa-comment"></i>
+                        <i class="fas fa-retweet rt"></i>
+                        <i class="far fa-heart fav"></i>
+                        <i class="fas fa-external-link-alt"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tweet tb">
+                <div class="tweet-1">
+                    <img class="img" src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png" alt="">
+                </div>
+                <div class="tweet-2">
+                    <div class="t-1">
+                        <span class="name">Turko</span>
+                        <span class="uname">@TurkoSharko</span>
+                        <span class="uname">3m</span>
+                    </div>
+                    <div class="t-2">
+                        <span class="content">Demain soir y'a blue lock ptn <span style="color:#00acee ">#Kawaii</span>
+                        </span>
+                    </div>
+                    <div class="t-3">
+                        <i class="far fa-comment"></i>
+                        <i class="fas fa-retweet rt"></i>
+                        <i class="far fa-heart fav"></i>
+                        <i class="fas fa-external-link-alt"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tweet tb">
+                <div class="tweet-1">
+                    <img class="img" src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png" alt="">
+                </div>
+                <div class="tweet-2">
+                    <div class="t-1">
+                        <span class="name">Turko</span>
+                        <span class="uname">@TurkoSharko</span>
+                        <span class="uname">3m</span>
+                    </div>
+                    <div class="t-2">
+                        <span class="content">Demain soir y'a blue lock ptn <span style="color:#00acee ">#Kawaii</span>
+                        </span>
+                    </div>
+                    <div class="t-3">
+                        <i class="far fa-comment"></i>
+                        <i class="fas fa-retweet rt"></i>
+                        <i class="far fa-heart fav"></i>
+                        <i class="fas fa-external-link-alt"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tweet tb">
+                <div class="tweet-1">
+                    <img class="img" src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png" alt="">
+                </div>
+                <div class="tweet-2">
+                    <div class="t-1">
+                        <span class="name">Turko</span>
+                        <span class="uname">@TurkoSharko</span>
+                        <span class="uname">3m</span>
+                    </div>
+                    <div class="t-2">
+                        <span class="content">Demain soir y'a blue lock ptn <span style="color:#00acee ">#Kawaii</span>
+                        </span>
+                    </div>
+                    <div class="t-3">
+                        <i class="far fa-comment"></i>
+                        <i class="fas fa-retweet rt"></i>
+                        <i class="far fa-heart fav"></i>
+                        <i class="fas fa-external-link-alt"></i>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="right">
+            <div class="r-inp">
+                <i class="fas fa-search"></i>
+                <input class="search" type="text" id="search" placeholder="Search a @user, #hashtag or trend">
+            </div>
+            <div class="gundem">
+                <div class="g-1">
+                    <h2>Trends for you</h2>
+                    <i class="fas fa-cog"></i>
+                </div>
+                <div class="g-div">
+                    <span class="tr">World · Trending</span>
+                    <span class="g-content gc-1">Baby foot bientôt interdit</span>
+                    <span class="sayi s-1">4.341 Tweet</span>
+                </div>
+                <div class="g-div">
+                    <span class="tr">World · Trending</span>
+                    <span class="g-content">GitHub > GitLab</span>
+                    <span class="sayi">2.011 Tweet</span>
+                </div>
+                <div class="g-div">
+                    <span class="tr">World · Trending</span>
+                    <span class="g-content">John jones perd</span>
+                    <span class="sayi">9.545 Tweet</span>
+                </div>
+                <div class="g-div">
+                    <span class="tr">World · Trending</span>
+                    <span class="g-content">Gane à perdu...</span>
+                    <span class="sayi">1.392 Tweet</span>
+                </div>
+                <div class="g-div">
+                    <span class="tr">World · Trending</span>
+                    <span class="g-content">SCSS > CSS</span>
+                    <span class="sayi">1.370 Tweet</span>
+                </div>
+                <div class="g-div">
+                    <a class="more">Show more</a>
+                </div>
+            </div>
+            <div class="oneri">
+                <div class="o-1">
+                    <h2>Who to follow</h2>
+                </div>
+                <div class="o-div">
+                    <div class="o-ic">
+                        <img class="img" src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png" alt="">
+                        <div>
+                            <span class="o-name">Elon musk...</span>
+                            <span class="o-uname">@ElonMusk</span>
+                        </div>
+                    </div>
+                    <a class="follow">Follow</a>
+                </div>
+                <div class="o-div">
+                    <div class="o-ic">
+                        <img class="img" src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png" alt="">
+                        <div>
+                            <span class="o-name">Bing Chilling</span>
+                            <span class="o-uname">@John_Cena_off</span>
+                        </div>
+                    </div>
+                    <a class="follow">Follow</a>
+                </div>
+                <div class="o-div">
+                    <div class="o-ic">
+                        <img class="img" src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png" alt="">
+                        <div>
+                            <span class="o-name">Elden Ring</span>
+                            <span class="o-uname">@Fromsoftware</span>
+                        </div>
+                    </div>
+                    <a class="follow">Follow</a>
+                </div>
+                <div class="o-div more last">
+                    <a class="m-2">Show more</a>
+                </div>
+            </div>
         </div>
     </section>
-
 </body>
 
 </html>

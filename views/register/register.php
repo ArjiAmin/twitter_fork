@@ -22,7 +22,7 @@
 
     <!-- Scripts -->
     <script src="/views/register/focus.js" defer></script>
-    <script src="/views/register/requests.js" defer></script>
+    <script src="/views/register/requests.js?v=<?= md5('/views/register/requests.js') ?>" defer></script>
 </head>
 
 <body>
@@ -98,7 +98,7 @@
                                 </div>
                             </div>
 
-                            <div class="text-center register-text"><span>Already have an account? <a href="/index.php">Login here!</a></span></div>
+                            <div class="text-center register-text"><span>Already have an account? <a href="/">Login here!</a></span></div>
                         </form>
                     </div>
                 </div>
