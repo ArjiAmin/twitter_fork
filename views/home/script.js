@@ -49,3 +49,7 @@ for (let i = 0; i < trends_tweets.length; i++) {
     let random = Math.floor(Math.random() * (1000 - 200) + 200);
     trends_tweets[i].innerHTML = `${random} Tweets`;
 };
+
+$('#logout').click(function (e) {
+    window.location.href = "/controllers/logout.controllers.php";
+});

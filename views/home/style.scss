@@ -25,13 +25,15 @@ body {
 }
 a {
     cursor: pointer;
-    text-decoration: none;
+    text-decoration: none !important;
 }
 .main {
     width: 1120px;
     margin: 0 auto;
     display: flex;
 }
+
+
 
 .left {
     z-index: 3;
@@ -49,6 +51,7 @@ a {
     }
     & > a {
         cursor: pointer;
+        text-decoration: none !important;
         padding: 10px;
         border-radius: 50px;
         margin-top: 10px;

@@ -22,6 +22,7 @@ $("#search").on("keydown", function () {
         });
 
     } catch (e) {
+        console.log(e);
     };
 });
 

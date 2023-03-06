@@ -5,7 +5,15 @@ session_start();
 if (!isset($_SESSION['username'])) {
     header('Location: /');
 };
+
+if (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on')
+    $url = "https://";
+else
+    $url = "http://";
+$url .= $_SERVER['HTTP_HOST'];
+$_SERVER['TWITTER_URL'] = $url;
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -26,13 +34,15 @@ if (!isset($_SESSION['username'])) {
 
     <!-- Ajax -->
     <script src="https://code.jquery.com/jquery-3.3.1.min.js" integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8=" crossorigin="anonymous" defer></script>
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
 
 
     <!-- Scripts -->
     <script src="script.js" defer></script>
     <script src="requests.js" defer></script>
 
-    <!-- Fonts -->
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css?family=Roboto:100,300,300i,400,500,700,900&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Montserrat:200,300,400,500&display=swap" rel="stylesheet">
@@ -74,11 +84,11 @@ if (!isset($_SESSION['username'])) {
                 <span>Lists</span>
             </a>
             <a>
-                <img src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png" alt="">
+                <img src="<?= $_SERVER['TWITTER_URL'] . "/views/avatars/" . "default_profile_400x400.png" ?>" alt="">
                 <span><?php echo "@" . $_SESSION['username']; ?></span>
             </a>
-            <a>
-                <i class="fas fa-plug"></i>
+            <a id="logout">
+                <i class="fas fa-plug" href="<?= $_SERVER['TWITTER_URL'] . "/controllers/logout.controllers.php"; ?>"></i>
                 <span>Disconnect</span>
             </a>
             <a href="#inp" class="left-tweet">
@@ -92,7 +102,7 @@ if (!isset($_SESSION['username'])) {
             </div>
             <div class="mid-2">
                 <div class="mid-2-1">
-                    <img class="img" src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png" alt="">
+                    <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/views/avatars/" . "default_profile_400x400.png" ?>" alt="">
                 </div>
                 <div class="mid-2-2">
                     <div class="mid-input">
@@ -115,7 +125,7 @@ if (!isset($_SESSION['username'])) {
             </div>
             <div class="tweet flx">
                 <div class="tweet-1">
-                    <img class="img" src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png" alt="">
+                    <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/views/avatars/" . "default_profile_400x400.png" ?>" alt="">
                 </div>
                 <div class="tweet-2">
                     <div class="t-1">
@@ -137,7 +147,7 @@ if (!isset($_SESSION['username'])) {
 
             <div class="tweet tb">
                 <div class="tweet-1">
-                    <img class="img" src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png" alt="">
+                    <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/views/avatars/" . "default_profile_400x400.png" ?>" alt="">
                 </div>
                 <div class="tweet-2">
                     <div class="t-1">
@@ -159,7 +169,7 @@ if (!isset($_SESSION['username'])) {
 
             <div class="tweet tb">
                 <div class="tweet-1">
-                    <img class="img" src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png" alt="">
+                    <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/views/avatars/" . "default_profile_400x400.png" ?>" alt="">
                 </div>
                 <div class="tweet-2">
                     <div class="t-1">
@@ -182,7 +192,7 @@ if (!isset($_SESSION['username'])) {
 
             <div class="tweet tb">
                 <div class="tweet-1">
-                    <img class="img" src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png" alt="">
+                    <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/views/avatars/" . "default_profile_400x400.png" ?>" alt="">
                 </div>
                 <div class="tweet-2">
                     <div class="t-1">
@@ -205,7 +215,7 @@ if (!isset($_SESSION['username'])) {
 
             <div class="tweet tb">
                 <div class="tweet-1">
-                    <img class="img" src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png" alt="">
+                    <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/views/avatars/" . "default_profile_400x400.png" ?>" alt="">
                 </div>
                 <div class="tweet-2">
                     <div class="t-1">
@@ -228,7 +238,7 @@ if (!isset($_SESSION['username'])) {
 
             <div class="tweet tb">
                 <div class="tweet-1">
-                    <img class="img" src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png" alt="">
+                    <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/views/avatars/" . "default_profile_400x400.png" ?>" alt="">
                 </div>
                 <div class="tweet-2">
                     <div class="t-1">
@@ -251,7 +261,7 @@ if (!isset($_SESSION['username'])) {
 
             <div class="tweet tb">
                 <div class="tweet-1">
-                    <img class="img" src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png" alt="">
+                    <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/views/avatars/" . "default_profile_400x400.png" ?>">
                 </div>
                 <div class="tweet-2">
                     <div class="t-1">
@@ -274,7 +284,7 @@ if (!isset($_SESSION['username'])) {
 
             <div class="tweet tb">
                 <div class="tweet-1">
-                    <img class="img" src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png" alt="">
+                    <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/views/avatars/" . "default_profile_400x400.png" ?>" alt="">
                 </div>
                 <div class="tweet-2">
                     <div class="t-1">
@@ -297,7 +307,7 @@ if (!isset($_SESSION['username'])) {
 
             <div class="tweet tb">
                 <div class="tweet-1">
-                    <img class="img" src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png" alt="">
+                    <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/views/avatars/" . "default_profile_400x400.png" ?>" alt="">
                 </div>
                 <div class="tweet-2">
                     <div class="t-1">
@@ -320,7 +330,7 @@ if (!isset($_SESSION['username'])) {
 
             <div class="tweet tb">
                 <div class="tweet-1">
-                    <img class="img" src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png" alt="">
+                    <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/views/avatars/" . "default_profile_400x400.png" ?>" alt="">
                 </div>
                 <div class="tweet-2">
                     <div class="t-1">
@@ -387,7 +397,7 @@ if (!isset($_SESSION['username'])) {
                 </div>
                 <div class="o-div">
                     <div class="o-ic">
-                        <img class="img" src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png" alt="">
+                        <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/views/avatars/" . "default_profile_400x400.png" ?>" alt="">
                         <div>
                             <span class="o-name">Elon musk...</span>
                             <span class="o-uname">@ElonMusk</span>
@@ -397,7 +407,7 @@ if (!isset($_SESSION['username'])) {
                 </div>
                 <div class="o-div">
                     <div class="o-ic">
-                        <img class="img" src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png" alt="">
+                        <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/views/avatars/" . "default_profile_400x400.png" ?>" alt="">
                         <div>
                             <span class="o-name">Bing Chilling</span>
                             <span class="o-uname">@John_Cena_off</span>
@@ -407,7 +417,7 @@ if (!isset($_SESSION['username'])) {
                 </div>
                 <div class="o-div">
                     <div class="o-ic">
-                        <img class="img" src="https://abs.twimg.com/sticky/default_profile_images/default_profile_400x400.png" alt="">
+                        <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/views/avatars/" . "default_profile_400x400.png" ?>" alt="">
                         <div>
                             <span class="o-name">Elden Ring</span>
                             <span class="o-uname">@Fromsoftware</span>
