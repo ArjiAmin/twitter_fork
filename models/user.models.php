@@ -58,7 +58,7 @@ class users
      * Check's if a @username already exists in the database
      * @param string $username  username
      * 
-     * @return bool
+     * @return bool true if the username exists, false otherwise
      */
     public function username_exists(string $username): bool
     {
@@ -69,8 +69,26 @@ class users
 
         $result = $result->fetchColumn();
 
-        // Return true if > 0, false otherwise :p
-        // Explaining for Robin.
+        return $result > 0;
+    }
+
+
+    /**
+     * Check's if a @username already exists in the database
+     * @param string $user_id the user's id
+     * 
+     * @return bool true if the user exists, false otherwise
+     */
+    public function user_id_exists(string $user_id): bool
+    {
+        $result = $this->conn->prepare("SELECT COUNT(*) FROM user WHERE id = :id");
+        $result->bindParam(':id', $user_id);
+
+        $result->execute();
+
+        $result = $result->fetchColumn();
+
+
         return $result > 0;
     }
 

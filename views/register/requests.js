@@ -82,6 +82,8 @@ $("#login-btn").click(function (e) {
 
         let passwordInput = $('#password').val();
         formData.password = passwordInput;
+        let bio = $('#biography').val();
+        formData.biography = bio;
         let data = $.param(formData);
 
 
