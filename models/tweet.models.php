@@ -41,8 +41,6 @@ class tweet
     public function tweet(int $user_id, string $message, array $url = null): bool
     {
         try {
-
-
             if (strlen($message) > 140 || strlen($message) < 1) return http_response_code(400);
             if ($url && count($url) > 4) return http_response_code(400);
             if (!$this->users->user_id_exists($user_id)) return http_response_code(404);
@@ -57,13 +55,13 @@ class tweet
 
             if ($url) {
                 for ($i = 0; $i < count($url); $i++) {
-                    $sql = "INSERT INTO image (id_tweet, url) VALUES (:id_tweet, :url)";
-                    $stmt = $this->conn->prepare($sql);
-                    $stmt->bindParam(':id_tweet', $tweet_id, PDO::PARAM_INT);
-                    $stmt->bindParam(':url', $url[$i], PDO::PARAM_STR);
-                    $stmt->execute();
+                    $query = "INSERT INTO image (id_tweet, url) VALUES (:id_tweet, :url)";
+                    $result = $this->conn->prepare($query);
+                    $result->bindParam(':id_tweet', $tweet_id, PDO::PARAM_INT);
+                    $result->bindParam(':url', $url[$i], PDO::PARAM_STR);
+                    $result->execute();
 
-                    if ($stmt->rowCount() === 0) {
+                    if ($result->rowCount() === 0) {
                         return false;
                     }
                 }
@@ -71,11 +69,10 @@ class tweet
         } catch (Exception $e) {
             echo $e;
         };
-
         return true;
     }
 
-    public function timeline_fetch(int $user_id, string $message, $offset = 0, int $limit = 25): string
+    public function timeline_fetch(int $user_id, string $message, int $offset = 0, int $limit = 25): string
     {
         if (strlen($message) > 140 || strlen($message) < 1) return http_response_code(400);
         if ($this->users->user_id_exists($user_id)) return http_response_code(400);

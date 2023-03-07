@@ -191,6 +191,162 @@ $_SERVER['TWITTER_URL'] = $url;
                     </div>
                 </div>
 
+
+                <div class="tweet tb">
+                    <div class="tweet-1">
+                        <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/views/avatars/" . "default_profile_400x400.png" ?>" alt="">
+                    </div>
+                    <div class="tweet-2">
+                        <div class="t-1">
+                            <span class="name">Turko</span>
+                            <span class="uname">@TurkoSharko</span>
+                            <span class="uname">3m</span>
+                        </div>
+                        <div class="t-2">
+                            <span class="content">Demain soir y'a blue lock ptn <span style="color:#00acee ">#Kawaii</span>
+                            </span>
+                        </div>
+                        <div class="t-3">
+                            <i class="far fa-comment"></i>
+                            <i class="fas fa-retweet rt"></i>
+                            <i class="far fa-heart fav"></i>
+                            <i class="fas fa-external-link-alt"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="tweet tb">
+                    <div class="tweet-1">
+                        <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/views/avatars/" . "default_profile_400x400.png" ?>" alt="">
+                    </div>
+                    <div class="tweet-2">
+                        <div class="t-1">
+                            <span class="name">Turko</span>
+                            <span class="uname">@TurkoSharko</span>
+                            <span class="uname">3m</span>
+                        </div>
+                        <div class="t-2">
+                            <span class="content">Demain soir y'a blue lock ptn <span style="color:#00acee ">#Kawaii</span>
+                            </span>
+                        </div>
+                        <div class="t-3">
+                            <i class="far fa-comment"></i>
+                            <i class="fas fa-retweet rt"></i>
+                            <i class="far fa-heart fav"></i>
+                            <i class="fas fa-external-link-alt"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="tweet tb">
+                    <div class="tweet-1">
+                        <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/views/avatars/" . "default_profile_400x400.png" ?>" alt="">
+                    </div>
+                    <div class="tweet-2">
+                        <div class="t-1">
+                            <span class="name">Turko</span>
+                            <span class="uname">@TurkoSharko</span>
+                            <span class="uname">3m</span>
+                        </div>
+                        <div class="t-2">
+                            <span class="content">Demain soir y'a blue lock ptn <span style="color:#00acee ">#Kawaii</span>
+                            </span>
+                        </div>
+                        <div class="t-3">
+                            <i class="far fa-comment"></i>
+                            <i class="fas fa-retweet rt"></i>
+                            <i class="far fa-heart fav"></i>
+                            <i class="fas fa-external-link-alt"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="tweet tb">
+                    <div class="tweet-1">
+                        <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/views/avatars/" . "default_profile_400x400.png" ?>" alt="">
+                    </div>
+                    <div class="tweet-2">
+                        <div class="t-1">
+                            <span class="name">Turko</span>
+                            <span class="uname">@TurkoSharko</span>
+                            <span class="uname">3m</span>
+                        </div>
+                        <div class="t-2">
+                            <span class="content">Demain soir y'a blue lock ptn <span style="color:#00acee ">#Kawaii</span>
+                            </span>
+                        </div>
+                        <div class="t-3">
+                            <i class="far fa-comment"></i>
+                            <i class="fas fa-retweet rt"></i>
+                            <i class="far fa-heart fav"></i>
+                            <i class="fas fa-external-link-alt"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="tweet tb">
+                    <div class="tweet-1">
+                        <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/views/avatars/" . "default_profile_400x400.png" ?>" alt="">
+                    </div>
+                    <div class="tweet-2">
+                        <div class="t-1">
+                            <span class="name">Turko</span>
+                            <span class="uname">@TurkoSharko</span>
+                            <span class="uname">3m</span>
+                        </div>
+                        <div class="t-2">
+                            <span class="content">Demain soir y'a blue lock ptn <span style="color:#00acee ">#Kawaii</span>
+                            </span>
+                        </div>
+                        <div class="t-3">
+                            <i class="far fa-comment"></i>
+                            <i class="fas fa-retweet rt"></i>
+                            <i class="far fa-heart fav"></i>
+                            <i class="fas fa-external-link-alt"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="tweet tb">
+                    <div class="tweet-1">
+                        <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/views/avatars/" . "default_profile_400x400.png" ?>" alt="">
+                    </div>
+                    <div class="tweet-2">
+                        <div class="t-1">
+                            <span class="name">Turko</span>
+                            <span class="uname">@TurkoSharko</span>
+                            <span class="uname">3m</span>
+                        </div>
+                        <div class="t-2">
+                            <span class="content">Demain soir y'a blue lock ptn <span style="color:#00acee ">#Kawaii</span>
+                            </span>
+                        </div>
+                        <div class="t-3">
+                            <i class="far fa-comment"></i>
+                            <i class="fas fa-retweet rt"></i>
+                            <i class="far fa-heart fav"></i>
+                            <i class="fas fa-external-link-alt"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="tweet tb">
+                    <div class="tweet-1">
+                        <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/views/avatars/" . "default_profile_400x400.png" ?>" alt="">
+                    </div>
+                    <div class="tweet-2">
+                        <div class="t-1">
+                            <span class="name">Turko</span>
+                            <span class="uname">@TurkoSharko</span>
+                            <span class="uname">3m</span>
+                        </div>
+                        <div class="t-2">
+                            <span class="content">Demain soir y'a blue lock ptn <span style="color:#00acee ">#Kawaii</span>
+                            </span>
+                        </div>
+                        <div class="t-3">
+                            <i class="far fa-comment"></i>
+                            <i class="fas fa-retweet rt"></i>
+                            <i class="far fa-heart fav"></i>
+                            <i class="fas fa-external-link-alt"></i>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="tweet tb">
                     <div class="tweet-1">
                         <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/views/avatars/" . "default_profile_400x400.png" ?>" alt="">
@@ -358,7 +514,7 @@ $_SERVER['TWITTER_URL'] = $url;
         <div class="right">
             <div class="r-inp">
                 <i class="fas fa-search"></i>
-                <input class="search" type="text" id="search" placeholder="Search a @user, #hashtag or trend">
+                <input class="search" type="text" id="search" placeholder="Search Twitter">
             </div>
             <div class="gundem">
                 <div class="g-1">

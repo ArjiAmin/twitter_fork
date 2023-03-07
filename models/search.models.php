@@ -24,17 +24,63 @@ class search
         $this->conn = $this->tweet_connection->pdo_connection();
     }
 
-    // public function search_bar(int $user_id): int
-    // {
-    //     $query = "SELECT COUNT(id_follower) FROM follow WHERE id = :user_id";
-    //     $result = $this->conn->prepare($query);
-    //     $result->bindParam(':user_id', $user_id, PDO::PARAM_INT);
-    //     $result->execute();
-    //     if ($result) {
-    //         return $result->fetchColumn();
-    //     } else {
-    //         return http_response_code(404);
-    //     };
-    // }
+    /**
+     * @param string $search
+     * @param int $offset the limit offset
+     * @param int $limit the limit of queried results
+     * 
+     * @return array
+     */
+    function searchBar(string $search, int $offset = 0, int $limit = 25): array
+    {
+        if (strpos($search, '@') === 0) {
+            $query = "SELECT id, name, username, avatar, bio FROM users WHERE username LIKE %:search% OR name LIKE %:search% LIMIT $limit, $offset";
+            $result = $this->conn->prepare($query);
+            $result->execute(array(':search' => substr($search, 1)));
 
+            return $result->fetchAll(PDO::FETCH_ASSOC);
+        } else {
+            $query = "SELECT tweets.id, tweets.id_user, tweets.message, tweets.date, users.username FROM tweets INNER JOIN users ON tweets.id_user = users.id WHERE tweets.message LIKE %:search% ORDER BY tweets.date DESC LIMIT $limit, $offset";
+            $result = $this->conn->prepare($query);
+            $result->bindParam(':search', $search);
+
+            $result->execute();
+
+            return $result->fetchAll(PDO::FETCH_ASSOC);
+        }
+    }
+
+    /**
+     * @param string $search
+     * @param int $offset the limit offset
+     * @param int $limit the limit of queried results
+     * 
+     * @return array tweets id, tweets user id, tweet message, tweet date and the user username
+     */
+    function searchTweets(string $search, int $offset = 0, int $limit = 25): array
+    {
+        $query = "SELECT tweets.id, tweets.id_user, tweets.message, tweets.date, users.username FROM tweets INNER JOIN users ON tweets.id_user = users.id WHERE tweets.message LIKE %:search% ORDER BY tweets.date DESC LIMIT $limit, $offset";
+        $result = $this->conn->prepare($query);
+        $result->bindParam(':search', $search);
+        $result->execute();
+
+        return $result->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    /**
+     * Searches users by @username or name, if results returns only distincts users, meaning not multiple ones
+     * 
+     * @param string $search Search query
+     * 
+     * @return array id, username, name, avatar of the fetched users
+     */
+    function searchUsers(string $search, int $offset = 0, int $limit = 25): array
+    {
+        $query = "SELECT DISTINCT id, username, name, avatar FROM users WHERE username LIKE %:search% OR name LIKE %:search% ORDER BY username ASC LIMIT $limit, $offset";
+        $result = $this->conn->prepare($query);
+        $result->bindParam(':search', $search);
+        $result->execute();
+
+        return $result->fetchAll(PDO::FETCH_ASSOC);
+    }
 }

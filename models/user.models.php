@@ -171,27 +171,6 @@ class users
     }
 
     /**
-     * Searches for a user by using his @username, or his  name
-     * @param string $user @username or just the user's name 
-     * 
-     * @return mixed either an array containing the fetched request, or an http response code
-     */
-    public function search_user(string $user): mixed
-    {
-        $query = "SELECT DISTINCT * FROM user WHERE username LIKE %:username% OR name LIKE %:name% LIMIT 20";
-        $result = $this->conn->prepare($query);
-        $result->bindParam(':username', $user);
-        $result->bindParam(':name', $user);
-        $result->execute();
-
-        if ($result) {
-            return $result->fetchAll(PDO::FETCH_ASSOC);
-        } else {
-            return http_response_code(404);
-        };
-    }
-
-    /**
      * Searches the exact @username
      * @param string $username a @username
      * 
