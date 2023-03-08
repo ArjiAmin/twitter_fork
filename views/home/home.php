@@ -512,10 +512,19 @@ $_SERVER['TWITTER_URL'] = $url;
 
         </div>
         <div class="right">
-            <div class="r-inp">
-                <i class="fas fa-search"></i>
-                <input class="search" type="text" id="search" placeholder="Search Twitter">
+            <div id="search-twitter">
+
+                <div class="r-inp">
+                    <i class="fas fa-search"></i>
+                    <input class="search" type="text" id="search" placeholder="Search Twitter">
+                </div>
+
+                <div class="collection">
+                    <div class="search-results">Banane</div>
+                    <div class="search-results">banane</div>
+                </div>
             </div>
+
             <div class="gundem">
                 <div class="g-1">
                     <h2>Trends for you</h2>

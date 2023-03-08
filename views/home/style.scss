@@ -33,8 +33,6 @@ a {
     display: flex;
 }
 
-
-
 .left {
     z-index: 3;
     width: 20%;
@@ -324,7 +322,7 @@ a {
     i {
         margin-right: 10px;
     }
-    .search {
+    #search {
         width: 100%;
         border: none;
         background: none;
@@ -459,5 +457,16 @@ a {
     transition: 0.2s;
     &:hover {
         background: #00abee1a;
+    }
+}
+
+#search-twitter {
+
+    
+
+    .results {
+        align-items: center;
+        overflow-y: auto;
+        box-shadow: rgba(255, 255, 255, 0.2) 0px 0px 15px, rgba(255, 255, 255, 0.15) 0px 0px 3px 1px;
     }
 }

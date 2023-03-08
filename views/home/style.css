@@ -29,7 +29,7 @@ body {
 
 a {
   cursor: pointer;
-  text-decoration: none;
+  text-decoration: none !important;
 }
 
 .main {
@@ -55,6 +55,7 @@ a {
 }
 .left > a {
   cursor: pointer;
+  text-decoration: none !important;
   padding: 10px;
   border-radius: 50px;
   margin-top: 10px;
@@ -334,7 +335,7 @@ a {
 .r-inp i {
   margin-right: 10px;
 }
-.r-inp .search {
+.r-inp #search {
   width: 100%;
   border: none;
   background: none;
@@ -481,6 +482,12 @@ a {
 }
 .follow:hover {
   background: rgba(0, 171, 238, 0.1019607843);
+}
+
+#search-twitter .results {
+  align-items: center;
+  overflow-y: auto;
+  box-shadow: rgba(255, 255, 255, 0.2) 0px 0px 15px, rgba(255, 255, 255, 0.15) 0px 0px 3px 1px;
 }
 
 /*# sourceMappingURL=style.css.map */
