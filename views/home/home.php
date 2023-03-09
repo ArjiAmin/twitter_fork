@@ -519,9 +519,9 @@ $_SERVER['TWITTER_URL'] = $url;
                     <input class="search" type="text" id="search" placeholder="Search Twitter">
                 </div>
 
-                <div class="collection">
-                    <div class="search-results">Banane</div>
-                    <div class="search-results">banane</div>
+                <div class="results">
+                    <div class="search-result">Banane</div>
+                    <div class="search-result">banane</div>
                 </div>
             </div>
 
