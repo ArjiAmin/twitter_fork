@@ -330,7 +330,6 @@ a {
   box-sizing: border-box;
   border-radius: 40px;
   color: gray;
-  margin-bottom: 20px;
 }
 .r-inp i {
   margin-right: 10px;
@@ -484,10 +483,87 @@ a {
   background: rgba(0, 171, 238, 0.1019607843);
 }
 
-#search-twitter .results {
+#search-twitter {
+  margin: 20px;
+  font-family: "Helvetica Neue", sans-serif;
+  font-size: 15px;
+}
+#search-twitter .r-inp {
+  display: flex;
   align-items: center;
-  overflow-y: auto;
-  box-shadow: rgba(255, 255, 255, 0.2) 0px 0px 15px, rgba(255, 255, 255, 0.15) 0px 0px 3px 1px;
+  background-color: #f5f8fa;
+  border-radius: 30px;
+  padding: 5px 10px;
+  transition: background-color 0.3s ease-in-out;
+}
+#search-twitter .r-inp i {
+  margin-right: 10px;
+  color: #657786;
+}
+#search-twitter .r-inp .search {
+  border: none;
+  background-color: transparent;
+  width: 100%;
+  font-size: inherit;
+  color: #14171a;
+  outline: none;
+}
+#search-twitter .r-inp:focus {
+  background-color: #ffffff;
+}
+#search-twitter .r-inp:hover {
+  background-color: #e8f5fe;
+}
+#search-twitter .results {
+  margin-top: 0px;
+  border: 1px solid #E1E8ED;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  overflow: auto;
+  min-height: 100px;
+  max-height: calc(-50px + 50vh);
+  z-index: 4;
+  display: none;
+}
+#search-twitter .results .search-result {
+  display: flex;
+  padding: 10px;
+  border-bottom: 1px solid #e1e8ed;
+  transition: background-color 0.3s ease-in-out;
+}
+#search-twitter .results .search-result:hover {
+  background-color: #f5f8fa;
+}
+#search-twitter .results .search-result .profile-image {
+  width: 48px;
+  height: 48px;
+  margin-right: 10px;
+  overflow: hidden;
+}
+#search-twitter .results .search-result .profile-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+#search-twitter .results .search-result .profile-content {
+  flex: 1;
+}
+#search-twitter .results .search-result .profile-content .profile-name {
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #14171a;
+}
+#search-twitter .results .search-result .profile-content .profile-username {
+  color: #657786;
+  margin-bottom: 5px;
+}
+#search-twitter .results .search-result .profile-content .profile-text {
+  margin-bottom: 5px;
+}
+#search-twitter .results .search-result .profile-content .profile-time {
+  color: #657786;
+  font-size: 14px;
 }
 
 /*# sourceMappingURL=style.css.map */

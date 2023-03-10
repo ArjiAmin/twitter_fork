@@ -10,7 +10,7 @@
 // +--------------+------+------+-----+---------+----------------+
 
 
-include_once './models/connect.models.php';
+include_once '../models/connect.models.php';
 
 class search
 {
@@ -34,15 +34,16 @@ class search
     function searchBar(string $search, int $offset = 0, int $limit = 25): array
     {
         if (strpos($search, '@') === 0) {
-            $query = "SELECT id, name, username, avatar, bio FROM users WHERE username LIKE %:search% OR name LIKE %:search% LIMIT $limit, $offset";
+            $query = "SELECT id, name, username, avatar, bio FROM user WHERE username LIKE :search OR name LIKE :search LIMIT $offset, $limit";
             $result = $this->conn->prepare($query);
-            $result->execute(array(':search' => substr($search, 1)));
+            $result->bindValue(':search',  "%" . $search . "%");
+            $result->execute();
 
             return $result->fetchAll(PDO::FETCH_ASSOC);
         } else {
-            $query = "SELECT tweets.id, tweets.id_user, tweets.message, tweets.date, users.username FROM tweets INNER JOIN users ON tweets.id_user = users.id WHERE tweets.message LIKE %:search% ORDER BY tweets.date DESC LIMIT $limit, $offset";
+            $query = "SELECT tweets.id, tweets.id_user, tweets.message, tweets.date, users.username FROM tweets INNER JOIN users ON tweets.id_user = users.id WHERE tweets.message LIKE :search ORDER BY tweets.date DESC LIMIT $offset, $limit";
             $result = $this->conn->prepare($query);
-            $result->bindParam(':search', $search);
+            $result->bindValue(':search',  "%" . $search . "%");
 
             $result->execute();
 
@@ -59,9 +60,9 @@ class search
      */
     function searchTweets(string $search, int $offset = 0, int $limit = 25): array
     {
-        $query = "SELECT tweets.id, tweets.id_user, tweets.message, tweets.date, users.username FROM tweets INNER JOIN users ON tweets.id_user = users.id WHERE tweets.message LIKE %:search% ORDER BY tweets.date DESC LIMIT $limit, $offset";
+        $query = "SELECT tweets.id, tweets.id_user, tweets.message, tweets.date, users.username FROM tweets INNER JOIN users ON tweets.id_user = users.id WHERE tweets.message LIKE :search ORDER BY tweets.date DESC LIMIT $offset, $limit";
         $result = $this->conn->prepare($query);
-        $result->bindParam(':search', $search);
+        $result->bindValue(':search',  "%" . $search . "%");
         $result->execute();
 
         return $result->fetchAll(PDO::FETCH_ASSOC);
@@ -76,9 +77,9 @@ class search
      */
     function searchUsers(string $search, int $offset = 0, int $limit = 25): array
     {
-        $query = "SELECT DISTINCT id, username, name, avatar FROM users WHERE username LIKE %:search% OR name LIKE %:search% ORDER BY username ASC LIMIT $limit, $offset";
+        $query = "SELECT DISTINCT id, username, name, avatar FROM user WHERE username LIKE :search OR name LIKE :search ORDER BY username ASC LIMIT $offset, $limit";
         $result = $this->conn->prepare($query);
-        $result->bindParam(':search', $search);
+        $result->bindValue(':search', "%" . $search . "%");
         $result->execute();
 
         return $result->fetchAll(PDO::FETCH_ASSOC);

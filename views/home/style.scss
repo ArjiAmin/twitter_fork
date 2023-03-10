@@ -5,28 +5,35 @@ body {
     font-family: "roboto";
     overflow-x: hidden;
 }
+
 .tb {
     display: flex !important;
 }
+
 .flx {
     display: flex;
 }
+
 .none {
     display: none;
 }
+
 .plc {
     &::placeholder {
         color: red;
     }
 }
+
 .img {
     width: 45px;
     border-radius: 50%;
 }
+
 a {
     cursor: pointer;
     text-decoration: none !important;
 }
+
 .main {
     width: 1120px;
     margin: 0 auto;
@@ -36,6 +43,7 @@ a {
 .left {
     z-index: 3;
     width: 20%;
+
     .logo {
         font-size: 26px;
         color: #00acee;
@@ -43,11 +51,13 @@ a {
         border-radius: 50%;
         transition: 0.1s;
         cursor: pointer;
+
         &:hover {
             background: #00abee10;
         }
     }
-    & > a {
+
+    &>a {
         cursor: pointer;
         text-decoration: none !important;
         padding: 10px;
@@ -56,36 +66,44 @@ a {
         display: inline-flex;
         align-items: center;
         transition: 0.2s;
+
         &:nth-of-type(1) {
             color: #00acee;
-            & > i {
+
+            &>i {
                 color: #00acee;
             }
         }
-        & > i {
+
+        &>i {
             color: black;
             font-size: 25px;
             margin-right: 15px;
             display: inline-block;
         }
+
         &:hover {
             background: #00abee10;
             color: #00acee;
+
             i {
                 border-color: #00acee;
             }
         }
+
         span {
             font-weight: 700;
             font-size: 18px;
             margin-right: 10px;
         }
+
         img {
             width: 25px;
             margin-right: 15px;
             border-radius: 50%;
         }
     }
+
     a {
         &:hover {
             i {
@@ -101,6 +119,7 @@ a {
     border-radius: 50%;
     border: 2px solid black;
 }
+
 .left-tweet {
     display: inline-flex !important;
     justify-content: center;
@@ -112,11 +131,13 @@ a {
     color: white;
     transition: 0.2s;
     font-weight: 500;
+
     &:hover {
         background: #0599d3 !important;
         color: white !important;
     }
 }
+
 .mid {
     width: 50%;
     border-left: 1px solid #e7e7e7;
@@ -124,6 +145,7 @@ a {
     display: flex;
     flex-direction: column;
 }
+
 .mid-1 {
     display: flex;
     max-width: 100%;
@@ -131,15 +153,18 @@ a {
     padding: 15px 20px;
     align-items: center;
     border-bottom: 1px solid #e7e7e7;
+
     h2 {
         font-size: 18px;
         font-weight: 900;
         margin: 0;
     }
+
     i {
         color: #00acee;
     }
 }
+
 .mid-2 {
     display: flex;
     height: 120px;
@@ -147,6 +172,7 @@ a {
     padding-bottom: 10px;
     flex-direction: row;
 }
+
 .mid-2-1 {
     width: 12%;
     box-sizing: border-box;
@@ -155,6 +181,7 @@ a {
     align-items: center;
     padding-top: 10px;
 }
+
 .mid-2-2 {
     width: 88%;
     display: flex;
@@ -163,45 +190,55 @@ a {
     box-sizing: border-box;
     margin-top: 10px;
 }
+
 .mid-input {
     height: 70%;
+
     input {
         font-size: 17px;
         outline: none;
         width: 100%;
         border: none;
+
         &::placeholder {
             color: rgb(165, 165, 165);
         }
     }
 }
+
 .mid-icon {
     height: 30%;
     display: flex;
     justify-content: space-between;
     color: #00acee;
+
     i {
         font-size: 20px;
         padding: 10px;
         cursor: pointer;
         border-radius: 50%;
+
         &:hover {
             background: #00abee10;
             color: #00acee;
         }
     }
+
     .cr {
         color: lightgray;
+
         &:hover {
             background: none !important;
             color: lightgray !important;
             cursor: default;
         }
     }
-    & > div {
+
+    &>div {
         display: flex;
         align-items: center;
     }
+
     span {
         font-size: 10px;
         padding: 3px;
@@ -213,11 +250,13 @@ a {
         font-weight: 500;
         transition: 0.2s;
         cursor: pointer;
+
         &:hover {
             background: #00abee10;
             color: #00acee;
         }
     }
+
     .mid-tweet {
         margin-left: 10px;
         color: white;
@@ -229,6 +268,7 @@ a {
         cursor: default;
         opacity: 0.6;
     }
+
     .pl {
         font-size: 13px;
         padding: 5px !important;
@@ -236,15 +276,18 @@ a {
         opacity: 0.4;
     }
 }
+
 .tweet {
     border-bottom: 1px solid #e4e4e4;
     padding-bottom: 10px;
+
     &:hover {
         cursor: pointer;
         background: #f5f5f5;
         transition: 0.2s;
     }
 }
+
 .tweet-1 {
     width: 12%;
     display: flex;
@@ -252,21 +295,25 @@ a {
     align-items: center;
     padding-top: 10px;
 }
+
 .tweet-2 {
     width: 88%;
     padding-top: 10px;
+
     .t-1 {
         display: flex;
         align-items: center;
         margin-bottom: 3px;
     }
 }
+
 .t-1 {
     .name {
         font-weight: 700;
         margin-right: 7px;
         font-size: 17px;
     }
+
     .uname {
         font-weight: 400;
         color: dimgray;
@@ -274,19 +321,23 @@ a {
         font-size: 15px;
     }
 }
+
 .t-2 {
     margin-bottom: 10px;
     max-width: 100%;
     box-sizing: border-box;
     padding-right: 25px;
+
     span {
         font-size: 15px;
         max-width: 100%;
     }
 }
+
 .t-3 {
     display: flex;
     padding: 10px 0px;
+
     i {
         font-size: 15px;
         margin-right: 100px;
@@ -318,10 +369,12 @@ a {
     box-sizing: border-box;
     border-radius: 40px;
     color: gray;
-    margin-bottom: 20px;
+    // margin-bottom: 20px;
+
     i {
         margin-right: 10px;
     }
+
     #search {
         width: 100%;
         border: none;
@@ -330,6 +383,7 @@ a {
         outline: none;
     }
 }
+
 .gundem {
     display: flex;
     flex-direction: column;
@@ -337,57 +391,69 @@ a {
     border-radius: 15px;
     margin-bottom: 20px;
 }
+
 .g-1 {
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0px 15px;
     border-bottom: 1px solid #e4e4e4;
+
     i {
         color: #00acee;
     }
+
     h2 {
         font-size: 17px;
         font-weight: 900;
         margin: 12px 0px;
     }
 }
+
 .g-div {
     display: flex;
     flex-direction: column;
     padding: 10px;
     border-bottom: 1px solid #e4e4e4;
+
     &:hover {
         background: #4572850e;
         cursor: pointer;
         transition: 0.2s;
     }
+
     &:nth-of-type(7) {
         border-bottom: none !important;
     }
+
     &:nth-of-type(7):hover {
         background: none;
     }
 }
+
 .tr {
     font-size: 12px;
     color: dimgray;
 }
+
 .g-content {
     font-weight: 500;
     font-size: 15px;
     margin: 3px 0px;
 }
+
 .sayi {
     font-size: 14px;
     color: gray;
 }
+
 .more {
     color: #00acee;
     font-size: 14px;
     margin: 3px 0px;
     border-bottom: none !important;
 }
+
 .oneri {
     display: flex;
     flex-direction: column;
@@ -395,12 +461,14 @@ a {
     border-radius: 15px;
     margin-bottom: 20px;
 }
+
 .o-1 {
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0px 15px;
     border-bottom: 1px solid #e4e4e4;
+
     h2 {
         font-size: 17px;
         font-weight: 900;
@@ -414,38 +482,46 @@ a {
     align-items: center;
     padding: 10px;
     border-bottom: 1px solid #e4e4e4;
+
     &:hover {
         background: #4572850e;
         cursor: pointer;
         transition: 0.2s;
     }
 }
+
 .last {
     &:hover {
         background: none;
         cursor: default;
     }
 }
+
 .o-ic {
     display: flex;
     justify-content: center;
     align-items: center;
+
     img {
         margin-left: 5px;
         margin-right: 10px;
     }
-    & > div {
+
+    &>div {
         display: flex;
         flex-direction: column;
     }
 }
+
 .o-name {
     font-weight: 500;
 }
+
 .o-uname {
     color: dimgray;
     font-size: 14px;
 }
+
 .follow {
     border: 1px solid #00acee;
     color: #00acee;
@@ -455,18 +531,109 @@ a {
     border-radius: 50px;
     margin-right: 10px;
     transition: 0.2s;
+
     &:hover {
         background: #00abee1a;
     }
 }
 
 #search-twitter {
+    margin: 20px;
+    font-family: "Helvetica Neue", sans-serif;
+    font-size: 15px;
 
-    
+    .r-inp {
+        display: flex;
+        align-items: center;
+        background-color: #f5f8fa;
+        border-radius: 30px;
+        padding: 5px 10px;
+        transition: background-color 0.3s ease-in-out;
+
+        i {
+            margin-right: 10px;
+            color: #657786;
+        }
+
+        .search {
+            border: none;
+            background-color: transparent;
+            width: 100%;
+            font-size: inherit;
+            color: #14171a;
+            outline: none;
+        }
+
+        &:focus {
+            background-color: #ffffff;
+        }
+
+        &:hover {
+            background-color: #e8f5fe;
+        }
+
+
+    }
 
     .results {
-        align-items: center;
-        overflow-y: auto;
-        box-shadow: rgba(255, 255, 255, 0.2) 0px 0px 15px, rgba(255, 255, 255, 0.15) 0px 0px 3px 1px;
+        margin-top: 0px;
+        border: 1px solid #E1E8ED;
+        box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08);
+        border-radius: 8px;
+
+        overflow: auto;
+        min-height: 100px;
+        max-height: calc(-50px + 50vh);
+        z-index: 4;
+        display: none;
+
+        .search-result {
+            display: flex;
+            padding: 10px;
+            border-bottom: 1px solid #e1e8ed;
+            transition: background-color 0.3s ease-in-out;
+
+            &:hover {
+                background-color: #f5f8fa;
+            }
+
+            .profile-image {
+                width: 48px;
+                height: 48px;
+                margin-right: 10px;
+                overflow: hidden;
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    border-radius: 50%;
+                }
+            }
+
+            .profile-content {
+                flex: 1;
+
+                .profile-name {
+                    font-weight: bold;
+                    margin-bottom: 5px;
+                    color: #14171a;
+                }
+
+                .profile-username {
+                    color: #657786;
+                    margin-bottom: 5px;
+                }
+
+                .profile-text {
+                    margin-bottom: 5px;
+                }
+
+                .profile-time {
+                    color: #657786;
+                    font-size: 14px;
+                }
+            }
+        }
     }
 }
