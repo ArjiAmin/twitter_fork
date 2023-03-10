@@ -1,14 +1,8 @@
 let input = "";
 let timeout = false;
-
-let searching_for = false;
+let search_for_bool = false;
 
 function add_result(id, name, username, avatar) {
-    if (searching_for) {
-        reset();
-        searching_for = false;
-    };
-
     if (document.getElementById(`user-id-${id}`)) return;
 
     let html = `<a href="${avatar}">
@@ -28,9 +22,8 @@ function add_result(id, name, username, avatar) {
 
 function search_for(str) {
     reset();
+    search_for_bool = true;
     $('#results').css("display", "block");
-
-    searching_for = true;
 
     let link = 'https://pbs.twimg.com/profile_images/1622085161687949312/1n3T-Jqu_400x400.jpg';
 
@@ -48,7 +41,6 @@ function search_for(str) {
 
 
 function reset() {
-    searching_for = false;
     $("#results").empty();
     $("#results").hide();
 };
@@ -72,7 +64,12 @@ $("#search").on("keyup", function () {
     }, 1000 * 3); // 3s
 
 
-    if ($("#results").is(":hidden")) $('#results').css("display", "block");
+    $('#results').css("display", "block");
+
+    if (search_for_bool) {
+        $("#results").empty();
+        search_for_bool = false;
+    };
 
     try {
         $.ajax({
@@ -81,10 +78,8 @@ $("#search").on("keyup", function () {
             data: str,
             success: async function (response) {
                 let res = JSON.parse(response);
-                searching_for = true;
 
                 for (let i = 0; i < response.length; i++) {
-
                     if (!res[i]) break;
 
                     if (!res[i].avatar) {
@@ -100,8 +95,6 @@ $("#search").on("keyup", function () {
                 if (xhr.status === 404 && $("#search").val() !== "") {
                     $('#results').css("display", "block");
                     return search_for($("#search").val());
-                } else {
-                    return reset();
                 };
             },
         });
