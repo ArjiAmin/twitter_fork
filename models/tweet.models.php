@@ -72,19 +72,24 @@ class tweet
         return true;
     }
 
-    public function timeline_fetch(int $user_id, string $message, int $offset = 0, int $limit = 25): string
+    public function timeline_fetch($offset = 0, int|null $limit = 25): array
     {
-        if (strlen($message) > 140 || strlen($message) < 1) return http_response_code(400);
-        if ($this->users->user_id_exists($user_id)) return http_response_code(400);
 
+        if ($offset) {
+            $offset = $offset . ",";
+        } else {
+            $offset = "";
+        };
+
+        
         $query = "SELECT tweets.id, tweets.id_user, tweets.message, tweets.date, image.url
         FROM tweets
-        LEFT JOIN image ON tweets.id = image.id_tweet ORDER BY tweets.date DESC LIMIT $limit, $offset";
+        LEFT JOIN image ON tweets.id = image.id_tweet ORDER BY tweets.date DESC LIMIT $offset $limit";
 
         $result = $this->conn->prepare($query);
-        $result->bindParam(':user_id', $user_id, PDO::PARAM_INT);
-        $result->bindParam(':message', $message, PDO::PARAM_STR);
         $result->execute();
+
+        // if ($this->users->user_id_exists($user_id)) return http_response_code(404);
 
         if ($result) {
             return $result->fetchAll(PDO::FETCH_ASSOC);

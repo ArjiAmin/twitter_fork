@@ -61,8 +61,7 @@ $("#search").on("keyup", function () {
     setTimeout(() => {
         timeout = false;
         $(this).trigger("keyup");
-    }, 1000 * 3); // 3s
-
+    }, 1000 * 1); // 1s
 
     $('#results').css("display", "block");
 
@@ -88,10 +87,8 @@ $("#search").on("keyup", function () {
 
                     add_result(res[i].id, res[i].name, res[i].username, res[i].avatar);
                 };
-
             },
             error: function (xhr, status, error) {
-
                 if (xhr.status === 404 && $("#search").val() !== "") {
                     $('#results').css("display", "block");
                     return search_for($("#search").val());
