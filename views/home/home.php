@@ -16,7 +16,7 @@ $_SERVER['TWITTER_URL'] = $url;
 $client_avatar = $_SERVER['DOCUMENT_ROOT'] . "/assets/avatars/" . $_SESSION['username'] . ".png";
 if (!file_exists($client_avatar)) {
     $client_avatar = $_SERVER['TWITTER_URL'] . "/assets/avatars/default.png";
-}else{
+} else {
     $client_avatar = $_SERVER['TWITTER_URL'] . "/assets/avatars/" . $_SESSION['username'] . ".png";
 };
 
@@ -51,6 +51,7 @@ if (!file_exists($client_avatar)) {
     <script src="./scripts/script.js" defer></script>
     <script src="./scripts/date_format.js" defer></script>
     <script src="./scripts/search_requests.js" defer></script>
+    <script src="./scripts/users_requests.js" defer></script>
     <script src="./scripts/tweets_requests.js" defer></script>
 
     <!-- Google Fonts -->
@@ -237,43 +238,14 @@ if (!file_exists($client_avatar)) {
                     <a class="more">Show more</a>
                 </div>
             </div>
-            <div class="oneri">
+            <div class="oneri" id="rand_follow">
                 <div class="o-1">
                     <h2>Who to follow</h2>
                 </div>
-                <div class="o-div">
-                    <div class="o-ic">
-                        <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/assets/avatars/" . "default.png" ?>" alt="">
-                        <div>
-                            <span class="o-name">Elon musk...</span>
-                            <span class="o-uname">@ElonMusk</span>
-                        </div>
-                    </div>
-                    <a class="follow">Follow</a>
-                </div>
-                <div class="o-div">
-                    <div class="o-ic">
-                        <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/assets/avatars/" . "default.png" ?>" alt="">
-                        <div>
-                            <span class="o-name">Bing Chilling</span>
-                            <span class="o-uname">@John_Cena_off</span>
-                        </div>
-                    </div>
-                    <a class="follow">Follow</a>
-                </div>
-                <div class="o-div">
-                    <div class="o-ic">
-                        <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/assets/avatars/" . "default.png" ?>" alt="">
-                        <div>
-                            <span class="o-name">Elden Ring</span>
-                            <span class="o-uname">@Fromsoftware</span>
-                        </div>
-                    </div>
-                    <a class="follow">Follow</a>
-                </div>
-                <div class="o-div more last">
-                    <a class="m-2">Show more</a>
-                </div>
+                <!-- Three random users -->
+            </div>
+            <div class="o-div more last">
+                <a class="m-2">Show more</a>
             </div>
         </div>
     </section>

@@ -210,6 +210,23 @@ class users
         };
     }
 
+    /**
+     * Searches for three random users
+     * 
+     * @return array the fetched query
+     */
+    public function get_random_users(): array
+    {
+        $query = "SELECT DISTINCT id, name, username, avatar FROM user ORDER BY RAND() LIMIT 3";
+        $result = $this->conn->prepare($query);
+        $result->execute();
+
+        if ($result) {
+            return $result->fetchAll(PDO::FETCH_ASSOC);
+        } else {
+            return http_response_code(404);
+        };
+    }
 
     /**
      * Check's if the password corresponds to the saved and hashed password 

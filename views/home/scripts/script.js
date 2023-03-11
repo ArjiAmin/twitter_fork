@@ -37,12 +37,6 @@ $('.inp').keypress(function (e) {
     }
 });
 
-$(".follow").click(function () {
-    $(this).css("background", "#00acee");
-    $(this).css("color", "white");
-    $(this).html("Following");
-});
-
 let trends_tweets = document.querySelectorAll(".sayi");
 
 for (let i = 0; i < trends_tweets.length; i++) {
