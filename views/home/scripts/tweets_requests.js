@@ -12,6 +12,8 @@ function tweets_fetch() {
                 for (let i = 0; i < res.length; i++) {
 
                     if (!res[i]) break;
+                    if (!res[i].url) res[i].url = "https://pbs.twimg.com/profile_images/1622085161687949312/1n3T-Jqu_400x400.jpg";
+
                     tweet_add(res[i].id, res[i].id_user, res[i].message, res[i].date, res[i].url);
                 };
             },

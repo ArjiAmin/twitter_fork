@@ -12,6 +12,15 @@ else
     $url = "http://";
 $url .= $_SERVER['HTTP_HOST'];
 $_SERVER['TWITTER_URL'] = $url;
+
+$client_avatar = $_SERVER['DOCUMENT_ROOT'] . "/assets/avatars/" . $_SESSION['username'] . ".png";
+if (!file_exists($client_avatar)) {
+    $client_avatar = $_SERVER['TWITTER_URL'] . "/assets/avatars/default.png";
+}else{
+    $client_avatar = $_SERVER['TWITTER_URL'] . "/assets/avatars/" . $_SESSION['username'] . ".png";
+};
+
+
 ?>
 
 <!DOCTYPE html>
@@ -86,7 +95,7 @@ $_SERVER['TWITTER_URL'] = $url;
                 <span>Lists</span>
             </a>
             <a>
-                <img src="<?= $_SERVER['TWITTER_URL'] . "/views/avatars/" . "default_profile_400x400.png" ?>" alt="">
+                <img src="<?= $client_avatar ?>" alt="">
                 <span><?php echo "@" . $_SESSION['username']; ?></span>
             </a>
             <a id="logout">
@@ -97,6 +106,7 @@ $_SERVER['TWITTER_URL'] = $url;
                 Tweet
             </a>
         </div>
+
         <div class="mid">
             <div class="mid-1">
                 <h2>Home</h2>
@@ -104,7 +114,7 @@ $_SERVER['TWITTER_URL'] = $url;
             </div>
             <div class="mid-2">
                 <div class="mid-2-1">
-                    <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/views/avatars/" . "default_profile_400x400.png" ?>" alt="">
+                    <img class="img" src="<?= $client_avatar ?>" alt="">
                 </div>
                 <div class="mid-2-2">
                     <div class="mid-input">
@@ -127,7 +137,7 @@ $_SERVER['TWITTER_URL'] = $url;
             </div>
             <div class="tweet flx">
                 <div class="tweet-1">
-                    <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/views/avatars/" . "default_profile_400x400.png" ?>" alt="">
+                    <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/assets/avatars/" . "default.png" ?>" alt="">
                 </div>
                 <div class="tweet-2">
                     <div class="t-1">
@@ -148,11 +158,11 @@ $_SERVER['TWITTER_URL'] = $url;
             </div>
 
             <section id="tweets">
-                
+
 
                 <div class="tweet tb">
                     <div class="tweet-1">
-                        <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/views/avatars/" . "default_profile_400x400.png" ?>" alt="">
+                        <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/assets/avatars/" . "default.png" ?>" alt="">
                     </div>
                     <div class="tweet-2">
                         <div class="t-1">
@@ -176,8 +186,6 @@ $_SERVER['TWITTER_URL'] = $url;
             </section>
 
         </div>
-
-
 
         <div class="right">
 
@@ -235,7 +243,7 @@ $_SERVER['TWITTER_URL'] = $url;
                 </div>
                 <div class="o-div">
                     <div class="o-ic">
-                        <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/views/avatars/" . "default_profile_400x400.png" ?>" alt="">
+                        <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/assets/avatars/" . "default.png" ?>" alt="">
                         <div>
                             <span class="o-name">Elon musk...</span>
                             <span class="o-uname">@ElonMusk</span>
@@ -245,7 +253,7 @@ $_SERVER['TWITTER_URL'] = $url;
                 </div>
                 <div class="o-div">
                     <div class="o-ic">
-                        <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/views/avatars/" . "default_profile_400x400.png" ?>" alt="">
+                        <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/assets/avatars/" . "default.png" ?>" alt="">
                         <div>
                             <span class="o-name">Bing Chilling</span>
                             <span class="o-uname">@John_Cena_off</span>
@@ -255,7 +263,7 @@ $_SERVER['TWITTER_URL'] = $url;
                 </div>
                 <div class="o-div">
                     <div class="o-ic">
-                        <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/views/avatars/" . "default_profile_400x400.png" ?>" alt="">
+                        <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/assets/avatars/" . "default.png" ?>" alt="">
                         <div>
                             <span class="o-name">Elden Ring</span>
                             <span class="o-uname">@Fromsoftware</span>
