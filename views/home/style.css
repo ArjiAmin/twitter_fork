@@ -108,7 +108,7 @@ a {
   justify-content: center;
   align-items: center;
   width: 180px;
-  height: 25px;
+  height: 45px;
   text-align: center;
   background: #00acee;
   color: white;
@@ -181,6 +181,18 @@ a {
   border: none;
 }
 .mid-input input::placeholder {
+  color: rgb(165, 165, 165);
+}
+.mid-input textarea {
+  font-size: 17px;
+  outline: none;
+  border: none;
+  min-height: 150px;
+  max-height: 250px;
+  min-width: 100%;
+  max-width: 100%;
+}
+.mid-input textarea::placeholder {
   color: rgb(165, 165, 165);
 }
 
@@ -571,6 +583,50 @@ a {
   height: 48px;
   object-fit: cover;
   border-radius: 50%;
+}
+
+.tweet-hashtag {
+  color: #00acee;
+}
+.tweet-hashtag:hover {
+  text-decoration: underline;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+.modal .modal-content {
+  background-color: white;
+  margin: 10% auto;
+  padding: 20px;
+  overflow: hidden;
+  border: 1px solid #888;
+  width: 100vh;
+  max-width: 600px;
+}
+.modal .modal-close {
+  color: #000000;
+  float: right;
+  cursor: pointer;
+  font-size: 28px;
+  font-weight: bold;
+}
+.modal .modal-close:hover, .modal .modal-close:focus {
+  color: #000;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#inp {
+  cursor: pointer;
 }
 
 /*# sourceMappingURL=style.css.map */

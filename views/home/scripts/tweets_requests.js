@@ -41,7 +41,7 @@ function tweet_add(tweet_id, id_user, tweet_message, created_at, avatar) {
             <span class="uname">${fromNow(created_at)}</span>
         </div>
         <div class="t-2">
-            <span class="content">${tweet_message} <span style="color:#00acee ">#Hashtag</span>
+            <span class="content">${tweet_message} <span class="tweet-hashtag">#Hashtag</span>
             </span>
         </div>
         <div class="t-3">

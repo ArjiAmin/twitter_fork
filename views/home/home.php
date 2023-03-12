@@ -53,6 +53,7 @@ if (!file_exists($client_avatar)) {
     <script src="./scripts/search_requests.js" defer></script>
     <script src="./scripts/users_requests.js" defer></script>
     <script src="./scripts/tweets_requests.js" defer></script>
+    <script src="./scripts/tweet_modal.js" defer></script>
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css?family=Roboto:100,300,300i,400,500,700,900&display=swap" rel="stylesheet">
@@ -103,59 +104,66 @@ if (!file_exists($client_avatar)) {
                 <i class="fas fa-plug" href="<?= $_SERVER['TWITTER_URL'] . "/controllers/logout.controllers.php"; ?>"></i>
                 <span>Disconnect</span>
             </a>
-            <a href="#inp" class="left-tweet">
+            <a class="left-tweet">
                 Tweet
             </a>
         </div>
 
         <div class="mid">
+
+            <div id="myModal" class="modal">
+                <div class="modal-content">
+                    <span class="modal-close">&times;</span>
+                    <div class="mid-2" id="mid-2-modal">
+
+                        <div class="mid-2-1">
+                            <img class="img" src="<?= $client_avatar ?>" alt="">
+                        </div>
+                        <div class="mid-2-2">
+                            <div class="mid-input" id="modal-tweet">
+                                <textarea name="inp" id="tweet-input" cols="" rows="" placeholder="What's happening?"></textarea>
+                            </div>
+                            <div class="mid-icon">
+                                <div>
+                                    <i class="far fa-image"></i>
+                                    <span>GIF</span>
+                                    <i class="far fa-smile"></i>
+                                </div>
+                                <div>
+                                    <i class="far fa-circle cr"></i>
+                                    <a class="mid-tweet">Tweet</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div class="mid-1">
                 <h2>Home</h2>
                 <i class="fas fa-star-of-life"></i>
             </div>
-            <div class="mid-2">
+            <div class="mid-2" id="mid-2-upper-mid">
                 <div class="mid-2-1">
                     <img class="img" src="<?= $client_avatar ?>" alt="">
                 </div>
                 <div class="mid-2-2">
-                    <div class="mid-input">
-                        <input class="inp" id="inp" type="text" placeholder="What's happening?">
+                    <div class="mid-input" id="inp">
+                        <input class="inp" type="text" placeholder="What's happening?" disabled>
                     </div>
                     <div class="mid-icon">
                         <div>
                             <i class="far fa-image"></i>
                             <span>GIF</span>
-                            <i class="fas fa-poll-h"></i>
                             <i class="far fa-smile"></i>
                         </div>
                         <div>
                             <i class="far fa-circle cr"></i>
-                            <i class="fas fa-plus pl"></i>
                             <a class="mid-tweet">Tweet</a>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="tweet flx">
-                <div class="tweet-1">
-                    <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/assets/avatars/" . "default.png" ?>" alt="">
-                </div>
-                <div class="tweet-2">
-                    <div class="t-1">
-                        <span class="name">Turko</span>
-                        <span class="uname">@TurkoSharko</span>
-                        <span class="uname">7s</span>
-                    </div>
-                    <div class="t-2">
-                        <span class="content-2">Lorem ipsum dolor sit amet.</span>
-                    </div>
-                    <div class="t-3">
-                        <i class="far fa-comment"></i>
-                        <i class="fas fa-retweet rt"></i>
-                        <i class="far fa-heart fav"></i>
-                        <i class="fas fa-external-link-alt"></i>
-                    </div>
-                </div>
+
             </div>
 
             <section id="tweets">
@@ -172,7 +180,7 @@ if (!file_exists($client_avatar)) {
                             <span class="uname">3m</span>
                         </div>
                         <div class="t-2">
-                            <span class="content">Demain soir y'a blue lock ptn <span style="color:#00acee ">#Kawaii</span>
+                            <span class="content">Demain soir y'a blue lock ptn <span class="tweet-hashtag">#Kawaii</span>
                             </span>
                         </div>
                         <div class="t-3">
