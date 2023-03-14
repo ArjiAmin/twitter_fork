@@ -111,11 +111,11 @@ if (!file_exists($client_avatar)) {
 
         <div class="mid">
 
+            <!-- TWEET MODAL -->
             <div id="myModal" class="modal">
                 <div class="modal-content">
                     <span class="modal-close">&times;</span>
                     <div class="mid-2" id="mid-2-modal">
-
                         <div class="mid-2-1">
                             <img class="img" src="<?= $client_avatar ?>" alt="">
                         </div>
@@ -125,19 +125,24 @@ if (!file_exists($client_avatar)) {
                             </div>
                             <div class="mid-icon">
                                 <div>
-                                    <i class="far fa-image"></i>
-                                    <span>GIF</span>
+                                    <label for="image-input">
+                                        <i class="far fa-image"></i>
+                                        <span>Image</span>
+                                    </label>
+                                    <input type="file" id="image-input" name="image" accept="image/*" style="display: none;">
                                     <i class="far fa-smile"></i>
                                 </div>
                                 <div>
                                     <i class="far fa-circle cr"></i>
-                                    <a class="mid-tweet">Tweet</a>
+                                    <a class="mid-tweet disabled" id="tweet-btn">Tweet</a>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+            <!-- END TWEET -->
+
 
             <div class="mid-1">
                 <h2>Home</h2>

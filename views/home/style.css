@@ -620,7 +620,7 @@ a {
   font-weight: bold;
 }
 .modal .modal-close:hover, .modal .modal-close:focus {
-  color: #000;
+  color: #00a8d2;
   text-decoration: none;
   cursor: pointer;
 }
