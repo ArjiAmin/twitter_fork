@@ -6,6 +6,7 @@ const span = $(".modal-close").eq(0);
 btn.click(function () {
     modal.css("display", "block");
 });
+
 top_tweet.click(function () {
     btn.click();
     // TODO 
@@ -13,6 +14,7 @@ top_tweet.click(function () {
     // OUVRIR MODAL AVEC btn.click()
     // TOUT METTRE DANS LE TEXTAREA DU MODAL
 });
+
 span.click(function () {
     modal.css("display", "none");
 });
@@ -23,18 +25,19 @@ $(window).click(function (event) {
     }
 });
 
-$("#tweet-input").keyup(function (event) {
-    if ($("#tweet-btn").hasClass("disabled")) return;
+$("#tweet-input").keyup(function (e) {
+    if ($("#tweet-btn").hasClass("disabled")) {
+        $("#tweet-btn").removeClass("disabled");
+    };
 
-    if ($(this).val() > 140) $("#tweet-btn").addClass("disabled");
-
-    console.log($(this).val());
+    if ($(this).val() < 1) return $("#tweet-btn").addClass("disabled");
+    if ($(this).val().length > 140) return $("#tweet-btn").addClass("disabled");
 });
 
 
 // $("#tweet-btn").click(function (event) {
 //     if ($(this).hasClass("disabled")) return;
 
-//     if ($(this)) 
+//     if ($(this))
 
 // });

@@ -54,6 +54,7 @@ if (!file_exists($client_avatar)) {
     <script src="./scripts/users_requests.js" defer></script>
     <script src="./scripts/tweets_requests.js" defer></script>
     <script src="./scripts/tweet_modal.js" defer></script>
+    <script src="./scripts/tweet_post.js" defer></script>
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css?family=Roboto:100,300,300i,400,500,700,900&display=swap" rel="stylesheet">
@@ -121,14 +122,15 @@ if (!file_exists($client_avatar)) {
                         </div>
                         <div class="mid-2-2">
                             <div class="mid-input" id="modal-tweet">
-                                <textarea name="inp" id="tweet-input" cols="" rows="" placeholder="What's happening?"></textarea>
+                                <textarea name="inp" id="tweet-input" placeholder="What's happening?"></textarea>
                             </div>
                             <div class="mid-icon">
                                 <div>
                                     <label for="image-input">
                                         <i class="far fa-image"></i>
-                                        <span>Image</span>
+                                        <input type="file" id="image-input" name="image[]" accept="image/*" multiple style="display: none;">
                                     </label>
+                                    <span><a href="https://tenor.com/" target="_blank">GIF</a></span>
                                     <input type="file" id="image-input" name="image" accept="image/*" style="display: none;">
                                     <i class="far fa-smile"></i>
                                 </div>

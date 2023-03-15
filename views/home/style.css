@@ -248,8 +248,20 @@ a {
   border-radius: 40px;
   font-size: 15px;
   font-weight: 500;
-  cursor: default;
+  cursor: pointer;
+  opacity: 1;
+}
+.mid-icon .mid-tweet:hover {
+  background-color: #45caff;
+  transition: 0.2s ease-in-out;
+}
+.mid-icon .disabled {
   opacity: 0.6;
+  cursor: default;
+}
+.mid-icon .disabled:hover {
+  opacity: 0.4;
+  transition: 0.2s ease-in-out;
 }
 .mid-icon .pl {
   font-size: 13px;
@@ -620,7 +632,7 @@ a {
   font-weight: bold;
 }
 .modal .modal-close:hover, .modal .modal-close:focus {
-  color: #00a8d2;
+  color: #000;
   text-decoration: none;
   cursor: pointer;
 }

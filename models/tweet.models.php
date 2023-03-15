@@ -38,7 +38,27 @@ class tweet
         $this->users = new users();
     }
 
-    public function tweet(int $user_id, string $message, array $url = null): bool
+
+    /**
+     * @param int $tweet_id tweet's id
+     * 
+     * @return array fetched results
+     */
+    public function tweet_fetch(int $tweet_id): array
+    {
+        $query = "SELECT * FROM tweets WHERE id = :tweet_id";
+        $result = $this->conn->prepare($query);
+        $result->bindParam(':tweet_id', $tweet_id, PDO::PARAM_INT);
+        $result->execute();
+
+        if ($result) {
+            return $result->fetchAll(PDO::FETCH_ASSOC);
+        } else {
+            return http_response_code(404);
+        };
+    }
+
+    public function tweet(int $user_id, string $message, array $url = null): array
     {
         try {
             if (strlen($message) > 140 || strlen($message) < 1) return http_response_code(400);
@@ -66,11 +86,16 @@ class tweet
                     }
                 }
             }
+
+            return $this->tweet_fetch($tweet_id);
         } catch (Exception $e) {
             echo $e;
         };
         return true;
     }
+
+
+
 
     public function timeline_fetch($offset = 0, int|null $limit = 25): array
     {
@@ -81,7 +106,7 @@ class tweet
             $offset = "";
         };
 
-        
+
         $query = "SELECT tweets.id, tweets.id_user, tweets.message, tweets.date, image.url
         FROM tweets
         LEFT JOIN image ON tweets.id = image.id_tweet ORDER BY tweets.date DESC LIMIT $offset $limit";
@@ -89,6 +114,8 @@ class tweet
         $result = $this->conn->prepare($query);
         $result->execute();
 
+        // TODO
+        // UNCOMMENT THIS
         // if ($this->users->user_id_exists($user_id)) return http_response_code(404);
 
         if ($result) {

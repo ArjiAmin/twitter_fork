@@ -7,7 +7,6 @@ function tweets_fetch() {
             success: function (response) {
 
                 let res = JSON.parse(response);
-                console.log(res);
 
                 for (let i = 0; i < res.length; i++) {
 

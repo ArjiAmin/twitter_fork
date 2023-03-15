@@ -211,10 +211,11 @@ a {
         // width: 100%;
         border: none;
 
-        min-height:150px;
-        max-height:250px;
-        min-width:100%;
-        max-width:100%;
+        min-height: 150px;
+        max-height: 250px;
+        min-width: 100%;
+        max-width: 100%;
+
         &::placeholder {
             color: rgb(165, 165, 165);
         }
@@ -281,8 +282,24 @@ a {
         border-radius: 40px;
         font-size: 15px;
         font-weight: 500;
-        cursor: default;
+        cursor: pointer;
+        opacity: 1;
+
+        &:hover {
+            background-color: #45caff;
+            transition: 0.2s ease-in-out;
+        }
+    }
+
+    .disabled {
         opacity: 0.6;
+        cursor: default;
+
+        &:hover {
+            opacity: 0.4;
+            transition: 0.2s ease-in-out;
+
+        }
     }
 
     .pl {
@@ -703,7 +720,7 @@ a {
 
         &:hover,
         &:focus {
-            color: #00a8d2;
+            color: #000;
             text-decoration: none;
             cursor: pointer;
         }
