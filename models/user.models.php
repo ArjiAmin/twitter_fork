@@ -176,7 +176,7 @@ class users
      * 
      * @return mixed either an array containing the fetched request, or an http response code
      */
-    public function get_username(string $username): mixed
+    public function get_username(string $username): array
     {
         $query = "SELECT * FROM user WHERE username = :username";
         $result = $this->conn->prepare($query);

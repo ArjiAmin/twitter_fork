@@ -46,7 +46,13 @@ class tweet
      */
     public function tweet_fetch(int $tweet_id): array
     {
-        $query = "SELECT * FROM tweets WHERE id = :tweet_id";
+        $query = "SELECT tweets.id, tweets.id_user, tweets.message, tweets.date, GROUP_CONCAT(image.url SEPARATOR ',') AS url, user.name, user.username, user.avatar
+        FROM tweets
+        LEFT JOIN image ON tweets.id = image.id_tweet 
+        LEFT JOIN user ON tweets.id_user = user.id
+        GROUP BY tweets.id
+        WHERE tweets.id = :tweet_id";
+
         $result = $this->conn->prepare($query);
         $result->bindParam(':tweet_id', $tweet_id, PDO::PARAM_INT);
         $result->execute();
@@ -91,7 +97,6 @@ class tweet
         } catch (Exception $e) {
             echo $e;
         };
-        return true;
     }
 
 
@@ -107,16 +112,18 @@ class tweet
         };
 
 
-        $query = "SELECT tweets.id, tweets.id_user, tweets.message, tweets.date, image.url
+        $query = "SELECT tweets.id, tweets.id_user, tweets.message, tweets.date, 
+        GROUP_CONCAT(image.url SEPARATOR ',') AS url,
+        user.name, user.username, user.avatar
         FROM tweets
-        LEFT JOIN image ON tweets.id = image.id_tweet ORDER BY tweets.date DESC LIMIT $offset $limit";
+        LEFT JOIN image ON tweets.id = image.id_tweet 
+        LEFT JOIN user ON tweets.id_user = user.id
+        GROUP BY tweets.id
+        ORDER BY tweets.date DESC 
+        LIMIT $offset $limit";
 
         $result = $this->conn->prepare($query);
         $result->execute();
-
-        // TODO
-        // UNCOMMENT THIS
-        // if ($this->users->user_id_exists($user_id)) return http_response_code(404);
 
         if ($result) {
             return $result->fetchAll(PDO::FETCH_ASSOC);

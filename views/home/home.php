@@ -35,7 +35,7 @@ if (!file_exists($client_avatar)) {
     <!-- Css -->
     <link rel="stylesheet" href="style.css">
 
-    <!-- Fonts -->
+    <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.min.css">
 
     <!-- Fonts -->
@@ -175,30 +175,6 @@ if (!file_exists($client_avatar)) {
 
             <section id="tweets">
 
-
-                <div class="tweet tb">
-                    <div class="tweet-1">
-                        <img class="img" src="<?= $_SERVER['TWITTER_URL'] . "/assets/avatars/" . "default.png" ?>" alt="">
-                    </div>
-                    <div class="tweet-2">
-                        <div class="t-1">
-                            <span class="name">Turko</span>
-                            <span class="uname">@TurkoSharko</span>
-                            <span class="uname">3m</span>
-                        </div>
-                        <div class="t-2">
-                            <span class="content">Demain soir y'a blue lock ptn <span class="tweet-hashtag">#Kawaii</span>
-                            </span>
-                        </div>
-                        <div class="t-3">
-                            <i class="far fa-comment"></i>
-                            <i class="fas fa-retweet rt"></i>
-                            <i class="far fa-heart fav"></i>
-                            <i class="fas fa-external-link-alt"></i>
-                        </div>
-                    </div>
-                </div>
-
             </section>
 
         </div>
@@ -214,55 +190,51 @@ if (!file_exists($client_avatar)) {
                 <div class="results" id="results">
 
                 </div>
-            </div>
 
-
-
-
-            <div class="gundem">
-                <div class="g-1">
-                    <h2>Trends for you</h2>
-                    <i class="fas fa-cog"></i>
+                <div class="gundem">
+                    <div class="g-1">
+                        <h2>Trends for you</h2>
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <div class="g-div">
+                        <span class="tr">World · Trending</span>
+                        <span class="g-content gc-1">Baby foot bientôt interdit</span>
+                        <span class="sayi s-1">4.341 Tweet</span>
+                    </div>
+                    <div class="g-div">
+                        <span class="tr">World · Trending</span>
+                        <span class="g-content">GitHub > GitLab</span>
+                        <span class="sayi">2.011 Tweet</span>
+                    </div>
+                    <div class="g-div">
+                        <span class="tr">World · Trending</span>
+                        <span class="g-content">John jones perd</span>
+                        <span class="sayi">9.545 Tweet</span>
+                    </div>
+                    <div class="g-div">
+                        <span class="tr">World · Trending</span>
+                        <span class="g-content">Gane à perdu...</span>
+                        <span class="sayi">1.392 Tweet</span>
+                    </div>
+                    <div class="g-div">
+                        <span class="tr">World · Trending</span>
+                        <span class="g-content">SCSS > CSS</span>
+                        <span class="sayi">1.370 Tweet</span>
+                    </div>
+                    <div class="g-div">
+                        <a class="more">Show more</a>
+                    </div>
                 </div>
-                <div class="g-div">
-                    <span class="tr">World · Trending</span>
-                    <span class="g-content gc-1">Baby foot bientôt interdit</span>
-                    <span class="sayi s-1">4.341 Tweet</span>
+                <div class="oneri" id="rand_follow">
+                    <div class="o-1">
+                        <h2>Who to follow</h2>
+                    </div>
+                    <!-- Three random users -->
                 </div>
-                <div class="g-div">
-                    <span class="tr">World · Trending</span>
-                    <span class="g-content">GitHub > GitLab</span>
-                    <span class="sayi">2.011 Tweet</span>
-                </div>
-                <div class="g-div">
-                    <span class="tr">World · Trending</span>
-                    <span class="g-content">John jones perd</span>
-                    <span class="sayi">9.545 Tweet</span>
-                </div>
-                <div class="g-div">
-                    <span class="tr">World · Trending</span>
-                    <span class="g-content">Gane à perdu...</span>
-                    <span class="sayi">1.392 Tweet</span>
-                </div>
-                <div class="g-div">
-                    <span class="tr">World · Trending</span>
-                    <span class="g-content">SCSS > CSS</span>
-                    <span class="sayi">1.370 Tweet</span>
-                </div>
-                <div class="g-div">
-                    <a class="more">Show more</a>
+                <div class="o-div more last">
+                    <a class="m-2">Show more</a>
                 </div>
             </div>
-            <div class="oneri" id="rand_follow">
-                <div class="o-1">
-                    <h2>Who to follow</h2>
-                </div>
-                <!-- Three random users -->
-            </div>
-            <div class="o-div more last">
-                <a class="m-2">Show more</a>
-            </div>
-        </div>
     </section>
 </body>
 

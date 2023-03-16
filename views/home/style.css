@@ -372,6 +372,7 @@ a {
   background: rgba(69, 114, 133, 0.0666666667);
   border-radius: 15px;
   margin-bottom: 20px;
+  margin-top: 30px;
 }
 
 .g-1 {
@@ -540,7 +541,7 @@ a {
 }
 #search-twitter .results {
   margin-top: 0px;
-  border: 1px solid #E1E8ED;
+  border: 1px solid #e1e8ed;
   box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08);
   border-radius: 8px;
   overflow: auto;
@@ -590,11 +591,21 @@ a {
   font-size: 14px;
 }
 
-#tweets img {
-  width: 48px;
-  height: 48px;
+#tweets .tweet-img-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#tweets .tweet-img {
   object-fit: cover;
-  border-radius: 50%;
+  border-radius: 5%;
+  width: 235px;
+  height: 200px;
+  display: block;
+  margin-bottom: 10px;
+  margin-right: 10px;
 }
 
 .tweet-hashtag {

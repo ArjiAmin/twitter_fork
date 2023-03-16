@@ -36,8 +36,6 @@ $("#login-btn").click(function (e) {
             username,
             password
         }, success: function (response) {
-
-            console.log(response);
             
             if (response === "invalid username") {
                 return login_text("Your username does not exist!", "red");

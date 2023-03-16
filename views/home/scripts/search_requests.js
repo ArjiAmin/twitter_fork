@@ -25,7 +25,7 @@ function search_for(str) {
     search_for_bool = true;
     $('#results').css("display", "block");
 
-    let link = 'https://pbs.twimg.com/profile_images/1622085161687949312/1n3T-Jqu_400x400.jpg';
+    let link = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
 
     let html = `<a href="${link}">
                     <div class="search-result">
@@ -81,9 +81,7 @@ $("#search").on("keyup", function () {
                 for (let i = 0; i < response.length; i++) {
                     if (!res[i]) break;
 
-                    if (!res[i].avatar) {
-                        res[i].avatar = 'https://pbs.twimg.com/profile_images/1622085161687949312/1n3T-Jqu_400x400.jpg';
-                    };
+                    res[i].avatar = res[i].avatar ? res[i].avatar = `${window.location.protocol}//${window.location.host}/assets/avatars/${res[i].avatar}.png` : res[i].avatar = `${window.location.protocol}//${window.location.host}/assets/avatars/default.png`;
 
                     add_result(res[i].id, res[i].name, res[i].username, res[i].avatar);
                 };

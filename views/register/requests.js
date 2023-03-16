@@ -92,9 +92,6 @@ $("#login-btn").click(function (e) {
             type: "post",
             data, success: function (response) {
 
-                console.log(response);
-
-
                 if (response === "username exists") {
                     return login_text("Your username is already taken, kindly choose a different username.", "orange");
                 };

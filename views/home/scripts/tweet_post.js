@@ -1,15 +1,10 @@
 function post_tweet() {
     try {
-
-
         if ($("#tweet-btn").hasClass("disabled")) return;
-
 
         let message = $("#tweet-input").val();
         let images = $('#image-input').prop('files');
         let tweetFormData = new FormData();
-
-
 
         if (!message) return $("#tweet-btn").addClass("disabled");
 
@@ -19,8 +14,14 @@ function post_tweet() {
             for (let i = 0; i < images.length; i++) {
                 tweetFormData.append("image[]", images[i]);
             };
-        }
+        };
 
+
+        // ATTENTION
+        // MODIFY PHP.INI AND ALlOW UP TO 300MB OF FILE SIZE UPLOAD
+        // post_max_size = 20M
+        // php_value upload_max_filesize 16M
+        // upload_max_filesize = 16M
 
 
         $.ajax({
@@ -34,20 +35,28 @@ function post_tweet() {
             success: function (response) {
 
                 // Disabled modal
-                $(window).click();
-                $("#tweet-input").text("");
+                $("#tweet-input").val("");
                 $("#tweet-btn").addClass("disabled");
+                $(".modal-close").click();
 
-                console.log(response);
-                // let res = JSON.parse(response);
-                // console.log(res);
+                let res = JSON.parse(response);
 
-                //     for (let i = 0; i < res.length; i++) {
-                //         if (!res[i]) break;
-                //         if (!res[i].url) res[i].url = "https://pbs.twimg.com/profile_images/1622085161687949312/1n3T-Jqu_400x400.jpg";
+                for (let i = 0; i < res.length; i++) {
+                    if (!res[i]) break;
+                    let tweet = res[i];
+                    tweet.avatar = tweet.avatar ? tweet.avatar = `${window.location.protocol}//${window.location.host}/assets/avatars/${tweet.avatar}.png` : tweet.avatar = `${window.location.protocol}//${window.location.host}/assets/avatars/default.png`;
 
-                //         tweet_add(res[i].id, res[i].id_user, res[i].message, res[i].date, res[i].url);
-                //     };
+                    let img = [];
+                    if (tweet.url) {
+                        let imgs = tweet.url.split(",");
+                        for (let i = 0; i < imgs.length; i++) {
+                            img[i] = `${window.location.protocol}//${window.location.host}/assets/tweet_images/${imgs[i]}`;
+                        };
+                    };
+
+
+                    tweet_add(tweet.id, tweet.id_user, tweet.avatar, tweet.name, tweet.username, tweet.date, tweet.message, img, true);
+                };
             },
             error: function (xhr, status, error) {
                 console.log(error);

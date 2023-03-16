@@ -57,7 +57,7 @@ a {
         }
     }
 
-    &>a {
+    & > a {
         cursor: pointer;
         text-decoration: none !important;
         padding: 10px;
@@ -70,12 +70,12 @@ a {
         &:nth-of-type(1) {
             color: #00acee;
 
-            &>i {
+            & > i {
                 color: #00acee;
             }
         }
 
-        &>i {
+        & > i {
             color: black;
             font-size: 25px;
             margin-right: 15px;
@@ -220,7 +220,6 @@ a {
             color: rgb(165, 165, 165);
         }
     }
-
 }
 
 .mid-icon {
@@ -251,7 +250,7 @@ a {
         }
     }
 
-    &>div {
+    & > div {
         display: flex;
         align-items: center;
     }
@@ -298,7 +297,6 @@ a {
         &:hover {
             opacity: 0.4;
             transition: 0.2s ease-in-out;
-
         }
     }
 
@@ -423,6 +421,7 @@ a {
     background: #45728511;
     border-radius: 15px;
     margin-bottom: 20px;
+    margin-top: 30px;
 }
 
 .g-1 {
@@ -540,7 +539,7 @@ a {
         margin-right: 10px;
     }
 
-    &>div {
+    & > div {
         display: flex;
         flex-direction: column;
     }
@@ -604,13 +603,11 @@ a {
         &:hover {
             background-color: #e8f5fe;
         }
-
-
     }
 
     .results {
         margin-top: 0px;
-        border: 1px solid #E1E8ED;
+        border: 1px solid #e1e8ed;
         box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08);
         border-radius: 8px;
 
@@ -672,14 +669,23 @@ a {
 }
 
 #tweets {
-
-    img {
-        width: 48px;
-        height: 48px;
-        object-fit: cover;
-        border-radius: 50%;
+    .tweet-img-container {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
     }
 
+    .tweet-img {
+        object-fit: cover;
+        border-radius: 5%;
+        width: 235px;
+        height: 200px;
+        display: block;
+        margin-bottom: 10px;
+        margin-right: 10px;
+    }
 }
 
 .tweet-hashtag {

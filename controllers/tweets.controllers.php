@@ -1,10 +1,9 @@
 <?php
 session_start();
 
-
-// require_once $_SERVER['DOCUMENT_ROOT'] . '/models/user.models.php';
 require_once $_SERVER['DOCUMENT_ROOT'] . '/models/tweet.models.php';
 try {
+
     $tweets = new tweet();
 
     if ($_SERVER['REQUEST_METHOD'] === 'GET') {
@@ -19,7 +18,7 @@ try {
 
         $imgs_paths = [];
 
-        if ($_FILES['image']) {
+        if (isset($_FILES['image'])) {
 
             $images = $_FILES['image'];
 
@@ -29,15 +28,16 @@ try {
                 // $size = $images['size'][$i];
                 $tmp_name = $images['tmp_name'][$i];
 
-
                 $uuid = uniqid();
                 $ext = pathinfo($name, PATHINFO_EXTENSION);
+
                 $filename = "{$uuid}.{$ext}";
+                $path = $_SERVER['DOCUMENT_ROOT'] . "/assets/tweet_images/";
+                $dest_file = $path . $filename;
 
-                $path = $_SERVER['DOCUMENT_ROOT'] . "/assets/tweet_images/{$filename}";
-                move_uploaded_file($tmp_name, $path);
+                move_uploaded_file($tmp_name, $dest_file);
 
-                $imgs_paths[] = $path;
+                $imgs_paths[] = $filename;
             }
         }
 
