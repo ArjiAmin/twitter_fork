@@ -50,8 +50,8 @@ class tweet
         FROM tweets
         LEFT JOIN image ON tweets.id = image.id_tweet 
         LEFT JOIN user ON tweets.id_user = user.id
-        GROUP BY tweets.id
-        WHERE tweets.id = :tweet_id";
+        WHERE tweets.id = :tweet_id
+        GROUP BY tweets.id";
 
         $result = $this->conn->prepare($query);
         $result->bindParam(':tweet_id', $tweet_id, PDO::PARAM_INT);
