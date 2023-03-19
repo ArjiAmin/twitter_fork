@@ -58,6 +58,14 @@ if (!file_exists($client_avatar)) {
     <script src="./scripts/tweet_modal.js" defer></script>
     <script src="./scripts/tweet_post.js" defer></script>
 
+    <!-- dark mode -->
+    <script>
+        function myFunction() {
+            var html = document.querySelector('html');
+            html.dataset.bsTheme = html.dataset.bsTheme === 'light' ? 'dark' : 'light';
+        }
+    </script>
+
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css?family=Roboto:100,300,300i,400,500,700,900&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600&display=swap" rel="stylesheet">
@@ -95,9 +103,9 @@ if (!file_exists($client_avatar)) {
                 <i class="far fa-bookmark"></i>
                 <span>Bookmarks</span>
             </a>
-            <a>
-                <i class="far fa-list-alt"></i>
-                <span>Lists</span>
+            <a onclick="myFunction()">
+                <i class="fas fa-moon"></i>
+                <span>Dark Mode</span>
             </a>
             <a>
                 <img src="<?= $client_avatar ?>" alt="">
