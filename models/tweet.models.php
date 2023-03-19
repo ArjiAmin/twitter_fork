@@ -64,6 +64,20 @@ class tweet
         };
     }
 
+
+    private function extractHashtags($text)
+    {
+        $regexText = '/#(\w+)/';
+        preg_match_all($regexText, $text, $hashtags);
+        if (empty($hashtags[0])) {
+            return [];
+        } else {
+            return array_map(function ($hashtag) {
+                return substr($hashtag, 1);
+            }, $hashtags[0]);
+        }
+    }
+
     public function tweet(int $user_id, string $message, array $url = null): array
     {
         try {
@@ -78,6 +92,22 @@ class tweet
             $result->execute();
 
             $tweet_id = $this->conn->lastInsertId();
+
+            $hashtags = $this->extractHashtags($message);
+
+            foreach ($hashtags as $hashtag) {
+                $query = "INSERT INTO hashtag (hashtag, occurences, weekly_occurences) VALUES (:hashtag, 1, 1)
+                          ON DUPLICATE KEY UPDATE occurences = occurences + 1, weekly_occurences = weekly_occurences + 1";
+                $result = $this->conn->prepare($query);
+                $result->bindParam(':hashtag', $hashtag, PDO::PARAM_STR);
+                $result->execute();
+
+                $query = "INSERT INTO hashtag_relation (tweet_id, hashtag_id) VALUES (:tweet_id, :hashtag_id)";
+                $result = $this->conn->prepare($query);
+                $result->bindParam(':tweet_id', $tweet_id, PDO::PARAM_INT);
+                $result->bindParam(':hashtag_id', $hashtag, PDO::PARAM_STR);
+                $result->execute();
+            }
 
             if ($url) {
                 for ($i = 0; $i < count($url); $i++) {
@@ -99,18 +129,52 @@ class tweet
         };
     }
 
-
-
-
-    public function timeline_fetch($offset = 0, int|null $limit = 25): array
+    public function delete_tweet(int $tweet_id, int $user_id): bool
     {
 
+        $query = $this->conn->prepare("SELECT id_user FROM tweets WHERE id = :tweet_id");
+        $query->bindParam(':tweet_id', $tweet_id, PDO::PARAM_INT);
+        $query->execute();
+        $result = $query->fetch(PDO::FETCH_ASSOC);
+
+        if (!$result) return http_response_code(404);
+        if ($result['id_user'] !== $user_id) return http_response_code(400);
+
+        $this->conn->beginTransaction();
+
+        try {
+            $remove_hashtag = $this->conn->prepare("DELETE FROM hashtag_relation WHERE tweet_id = :tweet_id");
+            $remove_hashtag->bindParam(':tweet_id', $tweet_id, PDO::PARAM_INT);
+            $remove_hashtag->execute();
+
+            $remove_images = $this->conn->prepare("DELETE FROM image WHERE id_tweet = :tweet_id");
+            $remove_images->bindParam(':tweet_id', $tweet_id, PDO::PARAM_INT);
+            $remove_images->execute();
+
+            $remove_tweet = $this->conn->prepare("DELETE FROM tweets WHERE id = :tweet_id");
+            $remove_tweet->bindParam(':tweet_id', $tweet_id, PDO::PARAM_INT);
+            $remove_tweet->execute();
+
+            // Hole in one, transactions > multiple queries
+            $this->conn->commit();
+
+            return true;
+        } catch (PDOException $e) {
+            $this->conn->rollBack();
+            return false;
+        }
+    }
+
+
+
+
+    public function timeline_fetch(int $user_id, $offset = 0, int|null $limit = 25): array
+    {
         if ($offset) {
             $offset = $offset . ",";
         } else {
             $offset = "";
         };
-
 
         $query = "SELECT tweets.id, tweets.id_user, tweets.message, tweets.date, 
         GROUP_CONCAT(image.url SEPARATOR ',') AS url,
@@ -126,7 +190,17 @@ class tweet
         $result->execute();
 
         if ($result) {
-            return $result->fetchAll(PDO::FETCH_ASSOC);
+            $tweets = $result->fetchAll(PDO::FETCH_ASSOC);
+
+            foreach ($tweets as &$tweet) {
+                if ($tweet['id_user'] == $user_id) {
+                    $tweet['is_owner'] = true;
+                } else {
+                    $tweet['is_owner'] = false;
+                }
+            }
+
+            return $tweets;
         } else {
             return http_response_code(500);
         };

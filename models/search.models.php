@@ -84,4 +84,30 @@ class search
 
         return $result->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    /**
+     * Searches hashtags by hashtag, results are distinct and limited to 5
+     * 
+     * @param string $search The search query
+     * @param int $offset The number of results to skip
+     * @param int $limit The maximum number of results to return (default 10)
+     * 
+     * @return array An array of fetched hashtags
+     */
+    function searchHashtags(string $search, int $offset = 0, int $limit = 5): array
+    {
+        try {
+            $query = "SELECT DISTINCT hashtag, created_at, occurences, weekly_occurences FROM hashtag WHERE hashtag LIKE :search ORDER BY occurences DESC LIMIT $offset, $limit";
+            $result = $this->conn->prepare($query);
+            $search = "%$search%";
+
+            $result->bindValue(':search', $search);
+            $result->execute();
+
+            return $result->fetchAll(PDO::FETCH_ASSOC);
+        } catch (Exception $e) {
+            echo $e;
+            return http_response_code(500);
+        }
+    }
 }

@@ -122,10 +122,18 @@ a {
 
 .mid {
   width: 50%;
+  height: 100vh;
   border-left: 1px solid #e7e7e7;
   border-right: 1px solid #e7e7e7;
+  border-bottom: 1px solid #e7e7e7;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
   display: flex;
   flex-direction: column;
+}
+.mid #tweets {
+  height: 100vh;
+  overflow: auto;
 }
 
 .mid-1 {
@@ -147,7 +155,6 @@ a {
 
 .mid-2 {
   display: flex;
-  height: 120px;
   border-bottom: 7px solid #e4e4e4;
   padding-bottom: 10px;
   flex-direction: row;
@@ -183,21 +190,18 @@ a {
 .mid-input input::placeholder {
   color: rgb(165, 165, 165);
 }
-.mid-input textarea {
-  font-size: 17px;
-  outline: none;
-  border: none;
-  min-height: 150px;
-  max-height: 250px;
-  min-width: 100%;
-  max-width: 100%;
+.mid-input #tweet-input {
+  position: absolute;
+  max-width: 200px;
 }
-.mid-input textarea::placeholder {
+.mid-input #tweet-input::placeholder {
   color: rgb(165, 165, 165);
+}
+.mid-input #tweet-preview {
+  max-width: 300px;
 }
 
 .mid-icon {
-  height: 30%;
   display: flex;
   justify-content: space-between;
   color: #00acee;
@@ -437,7 +441,6 @@ a {
   flex-direction: column;
   background: rgba(69, 114, 133, 0.0666666667);
   border-radius: 15px;
-  margin-bottom: 20px;
 }
 
 .o-1 {
@@ -606,6 +609,11 @@ a {
   display: block;
   margin-bottom: 10px;
   margin-right: 10px;
+}
+#tweets .tweet-video {
+  width: 440px;
+  height: auto;
+  margin-top: 5px;
 }
 
 .tweet-hashtag {

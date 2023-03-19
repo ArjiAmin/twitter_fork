@@ -23,7 +23,6 @@ function post_tweet() {
         // php_value upload_max_filesize 16M
         // upload_max_filesize = 16M
 
-
         $.ajax({
             url: "/controllers/tweets.controllers.php",
             type: "POST",
@@ -36,6 +35,8 @@ function post_tweet() {
 
                 // Disabled modal
                 $("#tweet-input").val("");
+                $("#tweet-input").css("opacity", 1);
+                $("tweet-preview").empty();
                 $("#tweet-btn").addClass("disabled");
                 $(".modal-close").click();
 
@@ -54,12 +55,13 @@ function post_tweet() {
                         };
                     };
 
-
-                    tweet_add(tweet.id, tweet.id_user, tweet.avatar, tweet.name, tweet.username, tweet.date, tweet.message, img, true);
+                    tweet_add(tweet.id, tweet.id_user, tweet.avatar, tweet.name, tweet.username, tweet.date, tweet.message, img, true, true);
                 };
             },
             error: function (xhr, status, error) {
                 console.log(error);
+                alert("An error ocurred, the page will now be refreshed!");
+                location.reload();
             },
         });
     } catch (e) {

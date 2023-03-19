@@ -19,3 +19,21 @@ for (let i = 0; i < trends_tweets.length; i++) {
 $('#logout').click(function (e) {
     window.location.href = "/controllers/logout.controllers.php";
 });
+
+// HASHTAG SPAN ADD
+function addElementToString(text) {
+    let regexText = /#(\w+)/g;
+    let newText = text.replace(regexText, '<span class="tweet-hashtag">#$1</span>');
+    return newText;
+};
+
+// EXTRACT HASHTAGS
+function extractHashtags(text) {
+    let regexText = /#(\w+)/g;
+    let hashtags = text.match(regexText);
+    if (!hashtags) {
+        return [];
+    } else {
+        return hashtags.map(hashtag => hashtag.substring(1));
+    }
+}

@@ -49,6 +49,8 @@ if (!file_exists($client_avatar)) {
 
     <!-- Scripts -->
     <script src="./scripts/script.js" defer></script>
+    <script src="./scripts/tweet_delete.js"></script>
+    <script src="./scripts/hashtag_post.js" defer></script>
     <script src="./scripts/date_format.js" defer></script>
     <script src="./scripts/search_requests.js" defer></script>
     <script src="./scripts/users_requests.js" defer></script>
@@ -122,7 +124,8 @@ if (!file_exists($client_avatar)) {
                         </div>
                         <div class="mid-2-2">
                             <div class="mid-input" id="modal-tweet">
-                                <textarea name="inp" id="tweet-input" placeholder="What's happening?"></textarea>
+                                <label for="tweet-input" id="tweet-preview"></label>
+                                <input name="inp" id="tweet-input" placeholder="What's happening?">
                             </div>
                             <div class="mid-icon">
                                 <div>
@@ -193,7 +196,7 @@ if (!file_exists($client_avatar)) {
 
                 <div class="gundem">
                     <div class="g-1">
-                        <h2>Trends for you</h2>
+                        <h2>Top Hashtags</h2>
                         <i class="fas fa-cog"></i>
                     </div>
                     <div class="g-div">
@@ -230,9 +233,6 @@ if (!file_exists($client_avatar)) {
                         <h2>Who to follow</h2>
                     </div>
                     <!-- Three random users -->
-                </div>
-                <div class="o-div more last">
-                    <a class="m-2">Show more</a>
                 </div>
             </div>
     </section>

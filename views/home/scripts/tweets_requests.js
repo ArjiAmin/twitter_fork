@@ -1,4 +1,4 @@
-function tweets_fetch() {
+function tweets_fetch(bool = false) {
 
     try {
         $.ajax({
@@ -8,6 +8,7 @@ function tweets_fetch() {
 
                 let res = JSON.parse(response);
 
+                console.log(res);
                 for (let i = 0; i < res.length; i++) {
                     if (!res[i]) break;
                     let tweet = res[i];
@@ -23,8 +24,13 @@ function tweets_fetch() {
                         };
                     };
 
+                    let is_owner = false;
 
-                    tweet_add(tweet.id, tweet.id_user, tweet.avatar, tweet.name, tweet.username, tweet.date, tweet.message, img, false);
+                    if (tweet.is_owner === true) {
+                        is_owner = true;
+                    };
+
+                    tweet_add(tweet.id, tweet.id_user, tweet.avatar, tweet.name, tweet.username, tweet.date, tweet.message, img, bool, is_owner);
                 };
             },
             error: function (xhr, status, error) {
@@ -37,16 +43,30 @@ function tweets_fetch() {
     };
 };
 
-function tweet_add(tweet_id, id_user, avatar, name, username, created_at, tweet_message, tweet_imgs, bool) {
+function tweet_add(tweet_id, id_user, avatar, name, username, created_at, tweet_message, tweet_imgs, bool, is_owner) {
     if (document.getElementById(`tweet-id-${tweet_id}`)) return;
+
+    let delete_button = "";
+
+    if (is_owner === true) delete_button = `<i class="fas fa-trash" id="delete-id-${tweet_id}"></i>`;
 
     let imgs = "";
 
     if (tweet_imgs && tweet_imgs.length > 0) {
         for (let i = 0; i < tweet_imgs.length; i++) {
-            imgs = imgs + `<img class="tweet-img" src="${tweet_imgs[i]}">`;
+            if (tweet_imgs[i].endsWith(".mp4")) {
+                imgs = imgs + `<video controls class="tweet-video">
+                <source src="${tweet_imgs[i]}" type="video/webm">            
+                <source src="${tweet_imgs[i]}" type="video/mp4">
+            </video>`;
+            } else {
+                imgs = imgs + ` <a href="${tweet_imgs[i]}" target="_blank"><img class="tweet-img" src="${tweet_imgs[i]}"></a>`;
+            };
         };
     };
+
+    tweet_message = addElementToString(tweet_message);
+
 
     let html = `<div class="tweet tb" id="tweet-id-${tweet_id}">
     <div class="tweet-1">
@@ -56,10 +76,10 @@ function tweet_add(tweet_id, id_user, avatar, name, username, created_at, tweet_
         <div class="t-1">
             <span class="name">${name}</span>
             <span class="uname">@${username}</span>
-            <span class="uname">${fromNow(created_at)}</span>
+            <span class="uname"> · ${fromNow(created_at)}</span>
         </div>
         <div class="t-2">
-            <span class="content">${tweet_message} <span class="tweet-hashtag">#Hashtag</span></span>
+            <span class="content">${tweet_message}</span>
             </div>
 
             <div class="tweet-img-container">
@@ -70,18 +90,30 @@ function tweet_add(tweet_id, id_user, avatar, name, username, created_at, tweet_
             <i class="far fa-comment"></i>
             <i class="fas fa-retweet rt"></i>
             <i class="far fa-heart fav"></i>
-            <i class="fas fa-external-link-alt"></i>
+            ${delete_button}
         </div>
     </div>
-</div>
-`
+</div>`
 
     if (bool) {
         $("#tweets").prepend(html);
     } else {
         $("#tweets").append(html);
     };
+
+    if (is_owner) {
+        $(`#delete-id-${tweet_id}`).click(function () {
+            delete_tweet(`delete-id-${tweet_id}`);
+        });
+    };
 };
 
 
 tweets_fetch();
+
+
+setInterval(function () {
+    // $("#tweets").empty();
+    console.log("Auto-refreshed!");
+    tweets_fetch(true);
+}, 1000 * 30); // 30s auto refresh
