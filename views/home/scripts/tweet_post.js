@@ -37,6 +37,7 @@ function post_tweet() {
                 $("#tweet-input").val("");
                 $("#tweet-input").css("opacity", 1);
                 $("tweet-preview").empty();
+                $("#tweet-preview").text("");
                 $("#tweet-btn").addClass("disabled");
                 $(".modal-close").click();
 
