@@ -17,7 +17,14 @@
 // | location    | varchar(100)  | YES  |     | NULL              |                                               |
 // | preferences | int           | YES  | MUL | NULL              |                                               |
 // +-------------+---------------+------+-----+-------------------+-----------------------------------------------+
-require_once '../models/connect.models.php';
+
+if (isset($_SERVER['DOCUMENT_ROOT'])) {
+
+    require_once $_SERVER['DOCUMENT_ROOT'] . '/models/connect.models.php';
+} else {
+    require_once '../models/connect.models.php';
+}
+
 
 /**
  * class user modifies or simply queries informations about a user or users
@@ -198,7 +205,7 @@ class users
      */
     public function get_user_from_id(int $user_id): mixed
     {
-        $query = "SELECT * FROM user WHERE id = :user_id";
+        $query = "SELECT id, name, username, birthday, created_at, avatar, location, banner, bio FROM user WHERE id = :user_id";
         $result = $this->conn->prepare($query);
         $result->bindParam(':user_id', $user_id);
         $result->execute();

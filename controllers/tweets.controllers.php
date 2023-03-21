@@ -13,8 +13,12 @@ try {
         if (!$results) return http_response_code(500);
         echo json_encode($results);
     }
-
-    if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+    
+    if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET["user"])) {
+        $results = $tweets->user_timeline_fetch($_SESSION["id"]);
+        if (!$results) return http_response_code(404);
+        echo json_encode($results);
+    } else if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         $results = $tweets->timeline_fetch($_SESSION["id"]);
         if (!$results) return http_response_code(404);
         echo json_encode($results);

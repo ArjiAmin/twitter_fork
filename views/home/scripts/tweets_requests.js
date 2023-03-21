@@ -1,5 +1,4 @@
 function tweets_fetch(bool = false) {
-
     try {
         $.ajax({
             url: "/controllers/tweets.controllers.php",
@@ -8,13 +7,11 @@ function tweets_fetch(bool = false) {
 
                 let res = JSON.parse(response);
 
-                console.log(res);
                 for (let i = 0; i < res.length; i++) {
                     if (!res[i]) break;
                     let tweet = res[i];
 
                     tweet.avatar = tweet.avatar ? tweet.avatar = `${window.location.protocol}//${window.location.host}/assets/avatars/${tweet.avatar}.png` : tweet.avatar = `${window.location.protocol}//${window.location.host}/assets/avatars/default.png`;
-
 
                     let img = [];
                     if (tweet.url) {
@@ -113,7 +110,5 @@ tweets_fetch();
 
 
 setInterval(function () {
-    // $("#tweets").empty();
-    console.log("Auto-refreshed!");
     tweets_fetch(true);
 }, 1000 * 30); // 30s auto refresh

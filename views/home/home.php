@@ -107,7 +107,7 @@ if (!file_exists($client_avatar)) {
                 <i class="fas fa-moon"></i>
                 <span>Dark Mode</span>
             </a>
-            <a>
+            <a href="../profile/profile.php" style="color: black;">
                 <img src="<?= $client_avatar ?>" alt="">
                 <span><?php echo "@" . $_SESSION['username']; ?></span>
             </a>

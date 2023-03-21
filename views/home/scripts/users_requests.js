@@ -45,6 +45,25 @@ users_fetch();
 
 
 $(".follow").click(function () {
+
+    try {
+        $.ajax({
+            url: "/controllers/follow.controllers.php",
+            type: "post",
+            data: { following_id: "" },
+            success: function (response) {
+
+                let res = JSON.parse(response);
+
+            },
+            error: function (xhr, status, error) {
+                console.log(error);
+            },
+        });
+    } catch (e) {
+        console.log(e);
+    };
+
     $(this).css("background", "#00acee");
     $(this).css("color", "white");
     $(this).html("Following");

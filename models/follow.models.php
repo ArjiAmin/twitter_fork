@@ -9,8 +9,12 @@
 // | id_following | int  | NO   | MUL | NULL    |                |
 // +--------------+------+------+-----+---------+----------------+
 
+if (isset($_SERVER['DOCUMENT_ROOT'])) {
 
-include_once './models/connect.models.php';
+    require_once $_SERVER['DOCUMENT_ROOT'] . '/models/connect.models.php';
+} else {
+    require_once '../models/connect.models.php';
+}
 
 class followers
 {

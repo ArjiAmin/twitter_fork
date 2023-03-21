@@ -168,6 +168,47 @@ class tweet
 
 
 
+    public function user_timeline_fetch(int $user_id, $offset = 0, int|null $limit = 25): array
+    {
+        if ($offset) {
+            $offset = $offset . ",";
+        } else {
+            $offset = "";
+        };
+
+        $query = "SELECT tweets.id, tweets.id_user, tweets.message, tweets.date, 
+        GROUP_CONCAT(image.url SEPARATOR ',') AS url,
+        user.name, user.username, user.avatar
+        FROM tweets
+        LEFT JOIN image ON tweets.id = image.id_tweet 
+        LEFT JOIN user ON tweets.id_user = user.id
+        WHERE user.id = :user_id
+        GROUP BY tweets.id
+        ORDER BY tweets.date DESC 
+        LIMIT $offset $limit";
+
+        $result = $this->conn->prepare($query);
+        $result->bindParam(':user_id', $user_id, PDO::PARAM_INT);
+        $result->execute();
+
+        if ($result) {
+            $tweets = $result->fetchAll(PDO::FETCH_ASSOC);
+
+            foreach ($tweets as &$tweet) {
+                if ($tweet['id_user'] == $user_id) {
+                    $tweet['is_owner'] = true;
+                } else {
+                    $tweet['is_owner'] = false;
+                }
+            }
+
+            return $tweets;
+        } else {
+            return http_response_code(500);
+        };
+    }
+
+
     public function timeline_fetch(int $user_id, $offset = 0, int|null $limit = 25): array
     {
         if ($offset) {
